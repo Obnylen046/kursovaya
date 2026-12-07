@@ -1,0 +1,10 @@
+{
+  "source": {
+    "vehicle": "BMW E39",
+    "recorded_on": "2026-09-30",
+    "url": "https://github.com/isafiulin/e39_raspberry_carplay/blob/main/logs/20260930-knopki-i-rezhim-tv.log#L139-L140",
+    "blob_sha": "07eb38bd6af46da0ad33feed5faffee8d870a129"
+  },
+  "press": {"line": 139, "at_ms": 103787, "packet": "F0 04 FF 48 34 77"},
+  "release": {"line": 140, "at_ms": 103915, "packet": "F0 04 FF 48 B4 F7"}
+}

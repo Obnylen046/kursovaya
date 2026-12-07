@@ -1,0 +1,15 @@
+{
+  "name": "Донорский CAN → другой формат CAN",
+  "source": "can",
+  "inputs": [
+    {"id": "180", "dlc": 2, "byte": 0, "mask": "03", "equals": "00", "signal": "power", "value": "off"},
+    {"id": "180", "dlc": 2, "byte": 0, "mask": "03", "equals": "01", "signal": "power", "value": "accessory"},
+    {"id": "180", "dlc": 2, "byte": 0, "mask": "03", "equals": "02", "signal": "power", "value": "on"},
+    {"id": "200", "dlc": 1, "byte": 0, "mask": "01", "equals": "01", "signal": "menu", "value": "press"}
+  ],
+  "routes": [
+    {"signal": "menu", "id": "521", "values": {"press": "01"}},
+    {"signal": "power", "id": "520", "period_ms": 100,
+     "values": {"off": "55 00", "accessory": "55 10", "on": "55 20"}}
+  ]
+}

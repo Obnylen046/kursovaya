@@ -1,0 +1,20 @@
+{
+  "name": "Опрос датчика LIN и отправка в CAN",
+  "source": "lin",
+  "duration_ms": 300,
+  "lin_schedule": {"id": "22", "dlc": 1, "first_ms": 0, "period_ms": 50, "checksum": "enhanced"},
+  "inputs": [
+    {"at_ms": 0, "label": "Выключатель отпущен", "data": "A0", "status": "sent"},
+    {"at_ms": 50, "label": "Выключатель нажат", "data": "A1", "status": "sent"},
+    {"at_ms": 100, "label": "Подчинённый узел молчит", "data": null, "status": "no_response"},
+    {"at_ms": 150, "label": "Повреждение контрольной суммы", "data": "A1", "fault": "checksum", "status": "invalid_checksum"},
+    {"at_ms": 200, "label": "Повреждение PID заголовка", "data": "A1", "fault": "pid", "status": "invalid_pid"},
+    {"at_ms": 250, "label": "Выключатель снова отпущен", "data": "A0", "status": "sent"},
+    {"at_ms": 300, "label": "Значение вне профиля", "data": "A2", "status": "unsupported"}
+  ],
+  "expected": [
+    {"at_ms": 0, "id": "560", "data": "00"},
+    {"at_ms": 50, "id": "560", "data": "01"},
+    {"at_ms": 250, "id": "560", "data": "00"}
+  ]
+}

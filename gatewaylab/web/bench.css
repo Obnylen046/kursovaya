@@ -1,0 +1,510 @@
+.bench-title { display: flex; justify-content: space-between; align-items: end; gap: 15px; margin: 26px 0 17px; }
+.bench-title h1 { font-size: clamp(1.55rem, 3.1vw, 2.55rem); }
+.bench-title p, .model-note { color: var(--muted); font-size: .79rem; margin-top: 7px; }
+#bench-clock { color: var(--accent); padding-bottom: 3px; }
+.schematic {
+  display: grid; grid-template-columns: 1.12fr 66px 1.08fr 66px 1fr; gap: 9px 0;
+  border: 1px solid var(--line); border-radius: 12px; padding: 13px;
+  background-color: #101d22;
+  background-image: radial-gradient(#263d44 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+.schem-module { background: #17252b; border: 1px solid #355059; border-radius: 8px; padding: 12px; min-width: 0; }
+.schem-module h2 { font-size: .97rem; margin: 4px 0 8px; }
+.schem-module p { font-size: .77rem; line-height: 1.35; }
+.schem-gateway { background: #18302c; }
+.panel-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 6px; }
+.panel-keys button, #acc, .schem-selector button { padding: 6px 7px; font-size: .72rem; }
+.gateway-stages { margin: 0 0 8px; padding-left: 17px; color: var(--muted); font-size: .75rem; line-height: 1.43; }
+#gateway-decision { color: var(--accent); }
+#gateway-module[data-path="blocked"] #gateway-decision { color: var(--fault); }
+.receiver-data { margin: 0; display: grid; gap: 5px; }
+.receiver-data div { display: flex; justify-content: space-between; gap: 5px; font-size: .75rem; }
+.receiver-data dt { color: var(--muted); }
+.receiver-data dd { margin: 0; color: var(--accent); font: .74rem var(--mono); }
+.schem-wire { display: grid; grid-template-rows: 14px 8px; align-content: center; gap: 6px; min-width: 0; }
+.schem-wire span { color: var(--muted); text-align: center; font: .59rem var(--mono); }
+.schem-wire i { position: relative; margin: 0 4px; border-top: 2px solid #4c6469; }
+.schem-wire i::after { position: absolute; content: ""; right: 1px; top: -5px; border: solid #4c6469; border-width: 2px 2px 0 0; width: 6px; height: 6px; transform: rotate(45deg); }
+.schem-wire.active i, .schem-wire.active i::after { border-color: var(--accent); }
+.schem-wire.active span { color: var(--accent); }
+.schem-wire.active i::before {
+  content: ""; position: absolute; top: -4px; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); animation: signal-travel .65s ease-out forwards;
+}
+@keyframes signal-travel { from { left: 0; } to { left: calc(100% - 7px); } }
+.screen-wire i { border-top-style: dashed; }
+.schem-module.active { border-color: var(--accent); }
+.schem-branch { grid-column: 1; display: flex; justify-content: center; gap: 6px; height: 22px; align-items: center; }
+.schem-branch i { position: relative; height: 35px; border-left: 2px solid #4c6469; }
+.schem-branch i::after { position: absolute; content: ""; bottom: 2px; left: -5px; border: solid #4c6469; border-width: 0 2px 2px 0; width: 6px; height: 6px; transform: rotate(45deg); }
+.schem-branch span, .schem-video span { color: var(--muted); font: .59rem var(--mono); }
+.schem-branch.active i, .schem-branch.active i::after, .schem-video.active::before, .schem-video.active::after { border-color: var(--accent); }
+.schem-branch.active span, .schem-video.active span { color: var(--accent); }
+.schem-video { grid-column: 3 / 6; position: relative; height: 22px; text-align: center; }
+.schem-video::before { content: ""; position: absolute; left: 20%; right: 18%; top: -9px; height: 22px; border-right: 2px dashed #4c6469; border-bottom: 2px dashed #4c6469; }
+.schem-video::after { content: ""; position: absolute; left: 20%; top: 13px; height: 18px; border-left: 2px dashed #4c6469; }
+.schem-video span { position: relative; padding: 0 5px; background: #101d22; }
+.schem-factory { border-left: 3px solid #637d83; }
+.schem-factory.active { border-left-color: var(--accent); }
+.segment-note { color: var(--muted); margin-top: 6px; }
+.schem-selector button { margin-top: 6px; }
+.monitor-face {
+  display: grid; place-items: center; min-height: 50px; text-align: center; padding: 7px;
+  background: #0b1b21; color: #a9d9f8; border: 1px solid #365263; border-radius: 5px; font-size: .82rem;
+}
+.monitor-face[data-blank="true"] { color: #ffc595; background: #110f0d; border-color: #7c5238; }
+.bench-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.bench-bar .primary { min-height: 34px; padding: 6px 9px; font-size: .79rem; }
+#next-hint { flex-basis: 100%; font-size: .76rem; color: var(--muted); }
+.bench-inspector { display: grid; grid-template-columns: 1.05fr 1fr; gap: 12px; }
+.bench-inspector .log-head h2 { font-size: .94rem; }
+.packet-fields { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0 12px; }
+.packet-fields div { background: #192f35; border: 1px solid #355059; border-radius: 5px; padding: 5px 6px; }
+.packet-fields dt { color: var(--muted); font-size: .63rem; }
+.packet-fields dd, #wire-frame { margin: 3px 0 0; font: .7rem var(--mono); }
+.inspector-decision { display: flex; gap: 7px; flex-wrap: wrap; justify-content: space-between; font-size: .75rem; padding: 9px 12px; }
+#step-list { margin: 0; padding: 0 12px 8px; max-height: 125px; overflow: auto; list-style: none; }
+#step-list button { display: block; width: 100%; text-align: left; border: 0; border-radius: 4px; }
+#step-list button[aria-current="step"] { background: var(--accent-dark); color: var(--accent); }
+.model-note { line-height: 1.4; }
+.gateway-profile { margin-top: 12px; }
+.gateway-profile p { margin: 9px 0; color: var(--muted); font-size: .82rem; }
+.gateway-profile label { display: inline-flex; align-items: center; margin: 0 10px 6px 0; }
+@media (max-width: 790px) {
+  .schematic { grid-template-columns: 1fr 45px 1fr 45px 1fr; padding: 8px; }
+  .schem-module { padding: 7px; }
+  .screen-wire span { font-size: 0; }
+  .panel-keys { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .schematic { grid-template-columns: 1fr; }
+  .schem-wire { width: 92px; justify-self: center; }
+  .screen-wire span { font-size: .6rem; }
+  .bench-inspector { grid-template-columns: 1fr; }
+  .schem-branch, .schem-video { grid-column: auto; }
+  .schem-video::before, .schem-video::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .schem-wire.active i::before { animation: none; }
+}
+
+
+.bench-title {
+  margin: 22px 0 16px;
+}
+
+.bench-title h1 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -.02em;
+}
+
+.bench-title p,
+.model-note {
+  color: #ffffff;
+  font-size: .88rem;
+  line-height: 1.5;
+}
+
+#bench-clock {
+  color: #ffffff;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  border-radius: 3px;
+}
+
+.schematic {
+  background: var(--bg);
+  background-image: none;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 16px;
+}
+
+.schem-module {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 15px;
+}
+
+.schem-module h2 {
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin: 5px 0 12px;
+}
+
+.schem-module p {
+  font-size: .88rem;
+  line-height: 1.45;
+}
+
+.schem-gateway {
+  background: var(--panel);
+  border: 1px solid var(--highlight);
+}
+
+.panel-keys {
+  gap: 6px;
+}
+
+.panel-keys button,
+#acc,
+.schem-selector button {
+  background: var(--panel-strong);
+  color: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  min-height: 32px;
+  padding: 6px 9px;
+  font-size: .82rem;
+}
+
+.panel-keys button:hover,
+#acc:hover,
+.schem-selector button:hover {
+  border-color: var(--accent);
+  background: #606078;
+}
+
+.gateway-stages {
+  color: #ffffff;
+  font-size: .85rem;
+  line-height: 1.6;
+}
+
+#gateway-decision {
+  color: #ffffff;
+  padding: 7px 9px;
+  border-left: 2px solid var(--highlight);
+  background: var(--bg);
+}
+
+#gateway-module[data-path="blocked"] #gateway-decision {
+  color: #ffffff;
+  border-left-color: var(--fault);
+}
+
+.receiver-data {
+  gap: 8px;
+}
+
+.receiver-data div {
+  font-size: .86rem;
+}
+
+.receiver-data dt,
+.receiver-data dd {
+  color: #ffffff;
+}
+
+.receiver-data dd {
+  font-size: .85rem;
+}
+
+.schem-wire span,
+.schem-branch span,
+.schem-video span {
+  color: #ffffff;
+  font-size: .68rem;
+}
+
+.schem-wire i {
+  border-color: var(--line);
+}
+
+.schem-wire i::after,
+.schem-branch i,
+.schem-branch i::after,
+.schem-video::before,
+.schem-video::after {
+  border-color: var(--line);
+}
+
+.schem-wire.active i,
+.schem-wire.active i::after,
+.schem-branch.active i,
+.schem-branch.active i::after,
+.schem-video.active::before,
+.schem-video.active::after {
+  border-color: var(--accent);
+}
+
+.schem-wire.active span,
+.schem-branch.active span,
+.schem-video.active span {
+  color: #ffffff;
+}
+
+.schem-video span {
+  background: var(--bg);
+}
+
+.schem-module.active {
+  border-color: var(--accent);
+}
+
+.schem-factory {
+  border-left: 3px solid var(--line);
+}
+
+.schem-factory.active {
+  border-left-color: var(--accent);
+}
+
+.segment-note {
+  color: #ffffff;
+  font-size: .82rem;
+}
+
+.monitor-face {
+  background: var(--bg);
+  color: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  min-height: 58px;
+  font-size: .9rem;
+}
+
+.monitor-face[data-blank="true"] {
+  color: #ffffff;
+  background: var(--bg);
+  border-color: var(--fault);
+}
+
+.bench-bar {
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.bench-bar .primary {
+  min-height: 36px;
+  padding: 8px 12px;
+  font-size: .85rem;
+}
+
+#next-hint {
+  color: #ffffff;
+  font-size: .85rem;
+  padding: 4px 0;
+}
+
+.bench-inspector {
+  gap: 14px;
+}
+
+.bench-inspector .log-head h2 {
+  font-size: 1rem;
+}
+
+.packet-fields div {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 7px 9px;
+}
+
+.packet-fields dt {
+  color: #ffffff;
+  font-size: .75rem;
+}
+
+.packet-fields dd,
+#wire-frame {
+  font-size: .85rem;
+}
+
+.inspector-decision {
+  font-size: .85rem;
+}
+
+#step-list {
+  max-height: 160px;
+}
+
+#step-list button {
+  color: #ffffff;
+  background: transparent;
+  padding: 8px 10px;
+}
+
+#step-list button[aria-current="step"] {
+  background: var(--panel-strong);
+  color: #ffffff;
+  border-left: 3px solid var(--highlight);
+}
+
+.gateway-profile p {
+  color: #ffffff;
+  font-size: .88rem;
+}
+
+.bench-title h1 {
+  font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+}
+
+.bench-title p {
+  font-size: .85rem;
+}
+
+.schematic {
+  grid-template-columns: 1.12fr 80px 1.08fr 80px 1fr;
+  padding: 14px;
+}
+
+.schem-module {
+  padding: 12px;
+}
+
+.schem-module h2 {
+  margin: 5px 0 10px;
+  font-size: 1.04rem;
+}
+
+.schem-module .node-type {
+  font-family: inherit;
+  font-size: .78rem;
+  font-weight: 400;
+  opacity: .8;
+}
+
+.schem-wire span,
+.schem-branch span,
+.schem-video span {
+  font-family: inherit;
+  font-size: .72rem;
+}
+
+.schem-wire i,
+.schem-wire i::after,
+.schem-branch i,
+.schem-branch i::after,
+.schem-video::before,
+.schem-video::after {
+  border-color: #85858f;
+}
+
+.schem-wire.active i,
+.schem-wire.active i::after,
+.schem-branch.active i,
+.schem-branch.active i::after,
+.schem-video.active::before,
+.schem-video.active::after {
+  border-color: var(--accent);
+}
+
+.schem-wire.active i::before {
+  background: var(--accent);
+}
+
+.schem-module.active {
+  border-color: var(--accent);
+}
+
+.bench-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.control-group {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.control-group h3 {
+  font-size: .82rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.control-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.control-actions button {
+  min-height: 34px;
+  padding: 7px 10px;
+  font-size: .8rem;
+}
+
+#next-step {
+  border-color: var(--accent);
+  border-left: 4px solid var(--accent);
+}
+
+#next-step:hover {
+  background: #606078;
+}
+
+#next-hint {
+  font-size: .8rem;
+  margin-top: 8px;
+  padding: 0;
+}
+
+.fault-group button[data-action="lost"],
+.fault-group button[data-action="bad_packet"] {
+  border-left: 3px solid var(--fault);
+}
+
+.bench-inspector {
+  gap: 12px;
+}
+
+.bench-inspector .log {
+  margin-top: 12px;
+}
+
+.bench-inspector .log-head {
+  padding: 12px;
+}
+
+.gateway-profile,
+.model-limitations {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 10px 12px;
+  margin-top: 10px;
+}
+
+.gateway-profile summary,
+.model-limitations summary {
+  font-size: .85rem;
+  font-weight: 500;
+}
+
+.model-limitations .model-note {
+  margin-top: 10px;
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 790px) {
+  .schematic {
+    grid-template-columns: 1fr 55px 1fr 55px 1fr;
+    padding: 8px;
+  }
+
+  .schem-module {
+    padding: 8px;
+  }
+
+  .bench-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .schematic {
+    grid-template-columns: 1fr;
+  }
+}

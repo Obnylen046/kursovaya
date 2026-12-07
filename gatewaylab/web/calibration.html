@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Подбор настройки автовозврата</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/calibration.js" defer></script>
+</head>
+<body>
+<main class="shell">
+  <header class="topline">
+    <span class="wordmark"><span class="mark" aria-hidden="true"></span> Стенд автомобильного шлюза</span>
+    <nav class="lab-nav" aria-label="Разделы стенда">
+      <a class="view-link" href="/bench">Схема стенда</a>
+      <a class="view-link" href="/integration">Сценарии сопряжения</a>
+    </nav>
+  </header>
+  <section class="intro">
+    <h1>Подбор задержки автовозврата</h1>
+    <p>Шлюз ждёт восстановления изображения. При коротком сбое экран остаётся на выбранном источнике. При устойчивом отказе должен успеть вернуться к штатной системе.</p>
+  </section>
+  <form id="calibration" class="controls bench">
+    <label>Длительности кратких сбоев, мс
+      <input name="brief" type="text" value="5, 15, 25" required maxlength="40" autocomplete="off">
+    </label>
+    <label>Срок возврата при длительном отказе, мс
+      <input name="deadline" type="number" value="40" min="1" max="1000" required>
+    </label>
+    <button class="primary" type="submit">Подобрать настройку</button>
+  </form>
+  <p id="calibration-error" class="error" role="alert" hidden></p>
+  <section id="calibration-result" class="integration-result" hidden>
+    <h2 id="calibration-verdict" role="status"></h2>
+    <p id="calibration-detail" class="recording-note"></p>
+    <div class="log comparison scroll">
+      <table aria-label="Решения в сценариях">
+        <thead><tr><th scope="col">Сценарий</th><th scope="col">Автовозврат без ожидания</th><th scope="col" id="compared-delay">Подобранная задержка</th></tr></thead>
+        <tbody id="calibration-cases"></tbody>
+      </table>
+    </div>
+    <p class="recording-note">Краткие сбои и сроки задаёт пользователь. Время и результаты относятся к программной модели.</p>
+    <a id="apply-calibration" class="view-link action-link" href="/integration" hidden>Проверить задержку на стенде</a>
+  </section>
+</main>
+</body>
+</html>

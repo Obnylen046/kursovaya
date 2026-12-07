@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Сопряжение блоков BMW E46 и G05</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/integration.js" defer></script>
+</head>
+<body>
+<main class="shell">
+  <header class="topline">
+    <span class="wordmark"><span class="mark" aria-hidden="true"></span> Стенд автомобильного шлюза</span>
+    <nav class="lab-nav" aria-label="Разделы стенда">
+      <a class="view-link" href="/bench">Схема стенда</a>
+      <a class="view-link" href="/">Разбор кадров</a>
+      <a class="view-link" href="/calibration">Подбор настройки</a>
+    </nav>
+  </header>
+  <section class="intro">
+    <h1>Штатные кнопки E46<br>и модель мультимедиа G05</h1>
+    <p>Проверьте, что увидит водитель при отказе новой мультимедиа, или сравните алгоритмы на опубликованной записи BMW E39.</p>
+  </section>
+  <section class="bench" aria-label="Настройка сопряжения">
+    <div class="flow" aria-label="Компоненты стенда">
+      <div class="node"><span class="node-type">Входные сообщения</span><strong id="input-source">Запись I-Bus E39</strong></div>
+      <span class="wire" aria-hidden="true">→</span>
+      <div class="node gateway"><span class="node-type">Программная обработка</span><strong>Шлюз</strong></div>
+      <span class="wire" aria-hidden="true">→</span>
+      <div class="node"><span class="node-type">Выделенный виртуальный CAN</span><strong>Модель мультимедиа</strong></div>
+    </div>
+    <form id="experiment" class="controls">
+      <label>Сценарий
+        <select name="case">
+          <option value="display_fallback">Возврат к штатному меню</option>
+          <optgroup label="Опубликованная запись E39">
+            <option value="archive">Запись без изменений</option>
+            <option value="archive_duplicate">Внести повтор пакета MENU</option>
+            <option value="archive_reference">Контрольные нажатия с отпусканием</option>
+            <option value="archive_missing_release">Убрать отпускание</option>
+          </optgroup>
+          <optgroup label="Учебные сценарии E46">
+            <option value="normal">Обычная работа</option>
+            <option value="duplicate">Повтор пакета MENU</option>
+            <option value="missing_release">Отпускание потеряно</option>
+            <option value="off">Громкость при выключении</option>
+            <option value="wrong_port">Запись в штатную сеть</option>
+          </optgroup>
+        </select>
+      </label>
+      <fieldset class="feature-set">
+        <legend>Включённые функции</legend>
+        <label><input type="checkbox" name="action" value="menu" checked> MENU</label>
+        <label><input type="checkbox" name="action" value="volume" checked> Громкость</label>
+        <label><input type="checkbox" name="action" value="confirm"> Подтверждение</label>
+      </fieldset>
+      <button id="run-experiment" class="primary" type="submit">Сравнить алгоритмы</button>
+      <label>Тайм-аут MENU
+        <select name="timeout">
+          <option value="100">100 мс</option>
+          <option value="200" selected>200 мс</option>
+          <option value="400">400 мс</option>
+        </select>
+      </label>
+      <label>Задержка автовозврата, мс
+        <input name="return_delay" type="number" value="0" min="0" max="1000" required>
+      </label>
+    </form>
+  </section>
+  <p id="experiment-error" class="error" role="alert" hidden></p>
+  <section id="experiment-result" class="integration-result" aria-label="Результаты" hidden>
+    <h2 id="experiment-title">Что произошло с мультимедиа</h2>
+    <p id="recording-note" class="recording-note" hidden><a id="recording-source" class="view-link">Исходная запись I-Bus E39</a>. Время отсчитано от старта модели, интервал между исходными пакетами сохранён.</p>
+    <div class="display-comparison" id="driver-outcome" hidden>
+      <div class="node" id="driver-direct"><span class="node-type">Без возврата при отказе</span><strong></strong></div>
+      <div class="node" id="driver-fallback"><span class="node-type">С возвратом при отказе</span><strong></strong></div>
+    </div>
+    <div class="log comparison scroll">
+      <table>
+        <thead><tr><th scope="col">Показатель</th><th scope="col" data-mode="direct">Таблица команд</th><th scope="col" data-mode="stateful">Шлюз с состоянием</th></tr></thead>
+        <tbody id="receiver-outcome"></tbody>
+      </table>
+    </div>
+    <div class="log comparison scroll">
+      <table aria-label="Последовательность событий">
+        <thead><tr><th scope="col">Входное событие</th><th scope="col">Время, мс</th><th scope="col" data-mode="direct">Таблица команд</th><th scope="col" data-mode="stateful">Шлюз с состоянием</th></tr></thead>
+        <tbody id="experiment-trace"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>

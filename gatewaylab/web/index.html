@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Стенд автомобильного шлюза</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<main class="shell">
+  <header class="topline">
+    <span class="wordmark"><span class="mark" aria-hidden="true"></span> Стенд автомобильного шлюза</span>
+    <nav class="lab-nav" aria-label="Разделы стенда">
+      <a class="view-link" href="/bench">Схема стенда</a>
+      <a class="view-link" href="/integration">Демонстрация E46 и G05</a>
+    </nav>
+  </header>
+  <section class="intro" aria-labelledby="title">
+    <div>
+      <h1 id="title">Обмен между<br>автомобильными блоками</h1>
+      <p>Запустите сценарий и проследите, как входной кадр становится событием, а затем сообщением для другого блока.</p>
+    </div>
+  </section>
+
+  <section class="bench" aria-label="Настройка прогона">
+    <div class="flow" aria-label="Компоненты стенда">
+      <div class="node">
+        <span class="node-type">Источник · <span id="source-protocol">I/K-Bus</span></span>
+        <strong id="source-name">Штатная панель E46</strong>
+      </div>
+      <span class="wire" aria-hidden="true">→</span>
+      <div class="node gateway">
+        <span class="node-type">Трансляция</span>
+        <strong>Шлюз событий</strong>
+      </div>
+      <span class="wire" aria-hidden="true">→</span>
+      <div class="node">
+        <span class="node-type">Получатель · CAN</span>
+        <strong id="target-name">Модель мультимедиа</strong>
+      </div>
+    </div>
+    <form id="settings" class="controls">
+      <label>Сценарий
+        <select id="case">
+          <option value="e46">Панель BMW E46 → мультимедиа</option>
+          <option value="can">Два виртуальных блока CAN</option>
+          <option value="lin">Датчик LIN → блок CAN</option>
+        </select>
+      </label>
+      <label>Контрольное изменение
+        <select id="fault">
+          <option value="none">Исправный профиль</option>
+          <option value="payload">Изменить байт команды MENU</option>
+          <option value="drop">Удалить маршрут MENU</option>
+          <option value="duplicate">Добавить конфликт входных правил</option>
+          <option value="period" hidden>Изменить период со 100 до 120 мс</option>
+        </select>
+      </label>
+      <button class="primary" type="submit" id="run">Запустить прогон <span aria-hidden="true">→</span></button>
+    </form>
+    <details class="upload">
+      <summary>Загрузить свои правила и сценарий</summary>
+      <div class="files">
+        <label>Профиль JSON <input id="profile-file" type="file" accept=".json,application/json"></label>
+        <label>Сценарий JSON <input id="scenario-file" type="file" accept=".json,application/json"></label>
+      </div>
+      <button class="quiet" id="templates" type="button">Скачать файлы примера</button>
+    </details>
+  </section>
+
+  <p id="error" class="error" role="alert" hidden></p>
+  <section id="result" aria-label="Результаты прогона" hidden>
+    <div class="result-head">
+      <div>
+        <p id="verdict" class="verdict" role="status"></p>
+        <h2 id="result-title">Результаты прогона</h2>
+      </div>
+      <button id="save" class="quiet" type="button">Скачать отчёт JSON</button>
+    </div>
+    <div class="metrics" id="metrics"></div>
+    <section class="log timeline" aria-label="Временная диаграмма">
+      <div class="log-head"><h3>Обмен по времени</h3><span>Модельное время, мс</span></div>
+      <div id="timeline"></div>
+    </section>
+    <div class="log">
+      <div class="log-head">
+        <h3>Решения шлюза</h3>
+        <span>Время сценария</span>
+      </div>
+      <div class="scroll">
+        <table aria-label="Решения шлюза">
+          <thead><tr><th scope="col">мс</th><th scope="col">Вход</th><th scope="col">Событие</th><th scope="col">Результат</th></tr></thead>
+          <tbody id="decisions"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="log">
+      <div class="log-head"><h3>Сверка CAN-трассы</h3></div>
+      <div class="scroll">
+        <table aria-label="Сверка CAN-трассы">
+          <thead><tr><th scope="col">№</th><th scope="col">Ожидалось</th><th scope="col">Принято</th><th scope="col">Сверка</th></tr></thead>
+          <tbody id="trace"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

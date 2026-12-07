@@ -1,0 +1,22 @@
+{
+  "name": "Два виртуальных блока CAN",
+  "source": "can",
+  "duration_ms": 300,
+  "inputs": [
+    {"at_ms": 0, "label": "Событие ACC", "id": "180", "data": "A1 00", "status": "stored"},
+    {"at_ms": 50, "label": "Нажатие MENU", "id": "200", "data": "81", "status": "sent"},
+    {"at_ms": 100, "label": "Зажигание включено", "id": "180", "data": "A2 FF", "status": "stored"},
+    {"at_ms": 100, "label": "Второе нажатие MENU", "id": "200", "data": "81", "status": "sent"},
+    {"at_ms": 165, "label": "Повтор состояния с другими служебными битами", "id": "180", "data": "B2 01", "status": "stored"},
+    {"at_ms": 190, "label": "Посторонний ID", "id": "181", "data": "00", "status": "unsupported"},
+    {"at_ms": 250, "label": "Питание выключено", "id": "180", "data": "F0 FF", "status": "stored"}
+  ],
+  "expected": [
+    {"at_ms": 0, "id": "520", "data": "55 10"},
+    {"at_ms": 50, "id": "521", "data": "01"},
+    {"at_ms": 100, "id": "521", "data": "01"},
+    {"at_ms": 100, "id": "520", "data": "55 20"},
+    {"at_ms": 200, "id": "520", "data": "55 20"},
+    {"at_ms": 300, "id": "520", "data": "55 00"}
+  ]
+}

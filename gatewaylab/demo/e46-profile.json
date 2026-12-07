@@ -1,0 +1,18 @@
+{
+  "name": "Панель BMW E46 → модель мультимедиа",
+  "source": "ibus",
+  "inputs": [
+    {"packet": "F0 04 FF 48 34 77", "signal": "menu", "value": "press"},
+    {"packet": "F0 04 FF 48 74 37", "signal": "menu", "value": "hold"},
+    {"packet": "F0 04 FF 48 B4 F7", "signal": "menu", "value": "release"},
+    {"packet": "F0 04 3B 48 05 82", "signal": "confirm", "value": "press"},
+    {"packet": "80 04 BF 11 00 2A", "signal": "power", "value": "off"},
+    {"packet": "80 04 BF 11 01 2B", "signal": "power", "value": "accessory"},
+    {"packet": "80 04 BF 11 03 29", "signal": "power", "value": "on"}
+  ],
+  "routes": [
+    {"signal": "menu", "id": "6A3", "values": {"press": "01"}},
+    {"signal": "confirm", "id": "6A3", "values": {"press": "02"}},
+    {"signal": "power", "id": "6A1", "values": {"off": "00", "accessory": "02", "on": "01"}}
+  ]
+}

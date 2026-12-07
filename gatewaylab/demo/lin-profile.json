@@ -1,0 +1,11 @@
+{
+  "name": "Учебный выключатель LIN → блок CAN",
+  "source": "lin",
+  "inputs": [
+    {"id": "22", "dlc": 1, "byte": 0, "mask": "03", "equals": "00", "signal": "switch", "value": "inactive"},
+    {"id": "22", "dlc": 1, "byte": 0, "mask": "03", "equals": "01", "signal": "switch", "value": "active"}
+  ],
+  "routes": [
+    {"signal": "switch", "id": "560", "values": {"inactive": "00", "active": "01"}}
+  ]
+}

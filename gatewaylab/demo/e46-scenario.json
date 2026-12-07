@@ -1,0 +1,24 @@
+{
+  "name": "Панель E46 и виртуальная мультимедиа",
+  "source": "ibus",
+  "duration_ms": 250,
+  "inputs": [
+    {"at_ms": 0, "label": "Режим ACC", "packet": "80 04 BF 11 01 2B", "status": "sent"},
+    {"at_ms": 20, "label": "MENU: нажатие", "packet": "F0 04 FF 48 34 77", "status": "sent"},
+    {"at_ms": 60, "label": "MENU: удержание", "packet": "F0 04 FF 48 74 37", "status": "ignored"},
+    {"at_ms": 80, "label": "MENU: отпускание", "packet": "F0 04 FF 48 B4 F7", "status": "ignored"},
+    {"at_ms": 100, "label": "MENU: ошибка XOR", "packet": "F0 04 FF 48 34 76", "status": "invalid_checksum"},
+    {"at_ms": 110, "label": "Укороченный пакет", "packet": "F0 04 FF 48 34", "status": "invalid_length"},
+    {"at_ms": 120, "label": "Неизвестная команда", "packet": "50 04 68 33 11 1E", "status": "unsupported"},
+    {"at_ms": 150, "label": "Подтверждение", "packet": "F0 04 3B 48 05 82", "status": "sent"},
+    {"at_ms": 180, "label": "Зажигание включено", "packet": "80 04 BF 11 03 29", "status": "sent"},
+    {"at_ms": 230, "label": "Питание выключено", "packet": "80 04 BF 11 00 2A", "status": "sent"}
+  ],
+  "expected": [
+    {"at_ms": 0, "id": "6A1", "data": "02"},
+    {"at_ms": 20, "id": "6A3", "data": "01"},
+    {"at_ms": 150, "id": "6A3", "data": "02"},
+    {"at_ms": 180, "id": "6A1", "data": "01"},
+    {"at_ms": 230, "id": "6A1", "data": "00"}
+  ]
+}

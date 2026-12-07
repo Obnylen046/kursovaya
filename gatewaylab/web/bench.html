@@ -1,0 +1,260 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Виртуальный стенд</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/bench.css">
+  <script src="/bench.js" defer></script>
+</head>
+<body>
+
+<main class="shell bench-shell">
+
+  <header class="topline">
+    <span class="wordmark">Стенд автомобильного шлюза</span>
+
+    <nav class="lab-nav" aria-label="Разделы стенда">
+      <a class="view-link" href="/integration">Сравнение алгоритмов</a>
+      <a class="view-link" href="/">Разбор кадров</a>
+      <a class="view-link" href="/calibration">Подбор настройки</a>
+    </nav>
+  </header>
+
+  <section class="bench-title">
+    <div>
+      <h1>Схема взаимодействия блоков</h1>
+      <p>Виртуальное моделирование обмена данными I/K-Bus и CAN</p>
+    </div>
+
+    <output id="bench-clock" class="mono">0 модельных мс</output>
+  </section>
+
+  <section class="schematic" aria-label="Функциональная схема виртуального стенда">
+
+    <article class="schem-module schem-panel">
+      <span class="node-type">Источник команд</span>
+      <h2>Панель BMW E46</h2>
+
+      <div class="panel-keys">
+        <button class="quiet" data-action="menu">MENU</button>
+        <button class="quiet" data-action="release">Отпустить MENU</button>
+        <button class="quiet" data-action="volume">Громкость +</button>
+        <button class="quiet" data-action="confirm">Подтвердить</button>
+      </div>
+
+      <button id="acc" class="quiet" data-action="acc_off">
+        Выключить ACC
+      </button>
+    </article>
+
+    <div class="schem-wire" id="panel-wire">
+      <span>I/K-Bus</span>
+      <i aria-hidden="true"></i>
+    </div>
+
+    <article class="schem-module schem-gateway" id="gateway-module">
+      <span class="node-type">Обработка данных</span>
+      <h2>Программный шлюз C++</h2>
+
+      <ol class="gateway-stages">
+        <li>Проверка формата и XOR</li>
+        <li>Распознавание команды</li>
+        <li>Учёт состояния системы</li>
+      </ol>
+
+      <p id="gateway-decision">Готов к работе</p>
+    </article>
+
+    <div class="schem-wire" id="can-wire">
+      <span>CAN</span>
+      <i aria-hidden="true"></i>
+    </div>
+
+    <article class="schem-module schem-receiver" id="receiver-module">
+      <span class="node-type">Получатель CAN</span>
+      <h2>Модель мультимедиа</h2>
+
+      <dl class="receiver-data">
+        <div>
+          <dt>Питание</dt>
+          <dd id="rx-power">—</dd>
+        </div>
+        <div>
+          <dt>Громкость</dt>
+          <dd id="rx-volume">—</dd>
+        </div>
+        <div>
+          <dt>Команды MENU</dt>
+          <dd id="rx-menus">—</dd>
+        </div>
+        <div>
+          <dt>Подтверждения</dt>
+          <dd id="rx-confirms">—</dd>
+        </div>
+      </dl>
+    </article>
+
+    <div id="stock-wire" class="schem-branch">
+      <i aria-hidden="true"></i>
+      <span>I/K-Bus</span>
+    </div>
+
+    <div id="donor-video" class="schem-video">
+      <span>Изображение новой системы</span>
+    </div>
+
+    <article class="schem-module schem-factory" id="factory-module">
+      <span class="node-type">Штатная система</span>
+      <h2>Штатная навигация</h2>
+
+      <p id="factory-state">Открытий меню: 0</p>
+
+      <p class="segment-note">
+        В остальную сеть стенд не передаёт кадры.
+      </p>
+    </article>
+
+    <div id="factory-video" class="schem-wire screen-wire" aria-hidden="true">
+      <span>Видео</span>
+      <i></i>
+    </div>
+
+    <article class="schem-module schem-selector">
+      <span class="node-type">Выбор источника</span>
+      <h2>Селектор</h2>
+
+      <p id="selector-state">—</p>
+
+      <button class="quiet" data-action="select_donor">
+        Выбрать новую систему
+      </button>
+    </article>
+
+    <div id="screen-output" class="schem-wire screen-wire" aria-hidden="true">
+      <span>Видео</span>
+      <i></i>
+    </div>
+
+    <article class="schem-module schem-monitor">
+      <span class="node-type">Вывод изображения</span>
+      <h2>Экран</h2>
+
+      <div class="monitor-face" id="monitor-state">—</div>
+    </article>
+
+  </section>
+
+  <section class="bench-bar" aria-label="Управление опытом">
+
+    <div class="control-group">
+      <h3>Управление экспериментом</h3>
+
+      <div class="control-actions">
+        <button class="primary" id="next-step">
+          Следующий шаг
+        </button>
+
+        <button class="quiet" id="reset-bench">
+          Сбросить
+        </button>
+
+        <button class="quiet" data-action="tick" data-delay="30">
+          Время +30 мс
+        </button>
+      </div>
+
+      <p id="next-hint"></p>
+    </div>
+
+    <div class="control-group fault-group">
+      <h3>Моделирование неисправностей</h3>
+
+      <div class="control-actions">
+        <button class="quiet" data-action="lost">
+          Потеря изображения
+        </button>
+
+        <button class="quiet" data-action="ready">
+          Восстановить
+        </button>
+
+        <button class="quiet" data-action="bad_packet">
+          Ошибочный пакет
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+  <p id="bench-error" class="error" role="alert" hidden></p>
+
+  <section class="bench-inspector" aria-label="Сообщение и результат выбранного шага">
+
+    <div class="log">
+      <div class="log-head">
+        <h2>Текущий кадр</h2>
+        <span id="selected-step"></span>
+      </div>
+
+      <dl class="packet-fields" id="packet-fields"></dl>
+
+      <p class="inspector-decision">
+        <span id="event-token"></span>
+        <code id="wire-frame"></code>
+      </p>
+    </div>
+
+    <div class="log">
+      <div class="log-head">
+        <h2>Журнал событий</h2>
+
+        <button class="quiet" id="save-trace">
+          Экспорт JSON
+        </button>
+      </div>
+
+      <ol id="step-list" aria-label="Шаги опыта"></ol>
+    </div>
+
+  </section>
+
+  <details class="gateway-profile">
+    <summary>Конфигурация шлюза C++</summary>
+
+    <p>
+      В профиле заданы входные пакеты и выходные кадры.
+      После загрузки начнётся новый прогон.
+      Модель получателя сохранит свои ожидаемые команды.
+    </p>
+
+    <label>
+      Загрузить JSON для виртуального прогона
+      <input id="load-profile" type="file" accept=".json,application/json">
+    </label>
+
+    <button class="quiet" id="save-profile">
+      Сохранить активный профиль
+    </button>
+
+    <button class="quiet" id="factory-profile">
+      Встроенный профиль
+    </button>
+  </details>
+
+  <details class="model-limitations">
+    <summary>Ограничения виртуальной модели</summary>
+
+    <p class="model-note">
+      Функциональная схема программной модели.
+      CAN ID и реакция получателя заданы на стенде.
+      Электрические уровни, разъёмы и видеосигнал не моделируются.
+    </p>
+  </details>
+
+</main>
+
+</body>
+</html>
