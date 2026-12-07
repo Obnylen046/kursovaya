@@ -1,0 +1,2 @@
+{"line": 1, "ibus": "80 04 BF 11 03 29", "status": "sent", "event": "nbt_wake_sample", "can": {"id": "0x12F", "dlc": 8, "data": "B7 5A 8A DD F4 05 30 01", "extended": false, "remote": false, "fd": false, "error": false}}
+{"line": 2, "ibus": "80 04 BF 11 01 2B", "status": "unsupported"}

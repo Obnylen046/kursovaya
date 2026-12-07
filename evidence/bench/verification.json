@@ -1,0 +1,340 @@
+{
+  "profile": "bench",
+  "interface": "virtual",
+  "passed": 13,
+  "scenarios": 13,
+  "ibus_inputs": 21,
+  "expected_can": 9,
+  "observed_can": 9,
+  "results": [
+    {
+      "scenario": "volume_up",
+      "passed": true,
+      "input_count": 1,
+      "expected_statuses": [
+        "sent"
+      ],
+      "statuses": [
+        "sent"
+      ],
+      "expected": [
+        {
+          "id": "0x6A0",
+          "dlc": 1,
+          "data": "01"
+        }
+      ],
+      "observed": [
+        {
+          "id": "0x6A0",
+          "dlc": 1,
+          "data": "01",
+          "extended": false,
+          "remote": false,
+          "fd": false,
+          "error": false
+        }
+      ]
+    },
+    {
+      "scenario": "volume_down",
+      "passed": true,
+      "input_count": 1,
+      "expected_statuses": [
+        "sent"
+      ],
+      "statuses": [
+        "sent"
+      ],
+      "expected": [
+        {
+          "id": "0x6A0",
+          "dlc": 1,
+          "data": "00"
+        }
+      ],
+      "observed": [
+        {
+          "id": "0x6A0",
+          "dlc": 1,
+          "data": "00",
+          "extended": false,
+          "remote": false,
+          "fd": false,
+          "error": false
+        }
+      ]
+    },
+    {
+      "scenario": "next_track",
+      "passed": true,
+      "input_count": 3,
+      "expected_statuses": [
+        "sent",
+        "unsupported",
+        "unsupported"
+      ],
+      "statuses": [
+        "sent",
+        "unsupported",
+        "unsupported"
+      ],
+      "expected": [
+        {
+          "id": "0x6A2",
+          "dlc": 1,
+          "data": "01"
+        }
+      ],
+      "observed": [
+        {
+          "id": "0x6A2",
+          "dlc": 1,
+          "data": "01",
+          "extended": false,
+          "remote": false,
+          "fd": false,
+          "error": false
+        }
+      ]
+    },
+    {
+      "scenario": "previous_track",
+      "passed": true,
+      "input_count": 3,
+      "expected_statuses": [
+        "sent",
+        "unsupported",
+        "unsupported"
+      ],
+      "statuses": [
+        "sent",
+        "unsupported",
+        "unsupported"
+      ],
+      "expected": [
+        {
+          "id": "0x6A2",
+          "dlc": 1,
+          "data": "00"
+        }
+      ],
+      "observed": [
+        {
+          "id": "0x6A2",
+          "dlc": 1,
+          "data": "00",
+          "extended": false,
+          "remote": false,
+          "fd": false,
+          "error": false
+        }
+      ]
+    },
+    {
+      "scenario": "power_off",
+      "passed": true,
+      "input_count": 1,
+      "expected_statuses": [
+        "sent"
+      ],
+      "statuses": [
+        "sent"
+      ],
+      "expected": [
+        {
+          "id": "0x6A1",
+          "dlc": 1,
+          "data": "00"
+        }
+      ],
+      "observed": [
+        {
+          "id": "0x6A1",
+          "dlc": 1,
+          "data": "00",
+          "extended": false,
+          "remote": false,
+          "fd": false,
+          "error": false
+        }
+      ]
+    },
+    {
+      "scenario": "accessory",
+      "passed": true,
+      "input_count": 1,
+      "expected_statuses": [
+        "sent"
+      ],
+      "statuses": [
+        "sent"
+      ],
+      "expected": [
+        {
+          "id": "0x6A1",
+          "dlc": 1,
+          "data": "02"
+        }
+      ],
+      "observed": [
+        {
+          "id": "0x6A1",
+          "dlc": 1,
+          "data": "02",
+          "extended": false,
+          "remote": false,
+          "fd": false,
+          "error": false
+        }
+      ]
+    },
+    {
+      "scenario": "ignition_on",
+      "passed": true,
+      "input_count": 1,
+      "expected_statuses": [
+        "sent"
+      ],
+      "statuses": [
+        "sent"
+      ],
+      "expected": [
+        {
+          "id": "0x6A1",
+          "dlc": 1,
+          "data": "01"
+        }
+      ],
+      "observed": [
+        {
+          "id": "0x6A1",
+          "dlc": 1,
+          "data": "01",
+          "extended": false,
+          "remote": false,
+          "fd": false,
+          "error": false
+        }
+      ]
+    },
+    {
+      "scenario": "menu",
+      "passed": true,
+      "input_count": 3,
+      "expected_statuses": [
+        "sent",
+        "unsupported",
+        "unsupported"
+      ],
+      "statuses": [
+        "sent",
+        "unsupported",
+        "unsupported"
+      ],
+      "expected": [
+        {
+          "id": "0x6A3",
+          "dlc": 1,
+          "data": "01"
+        }
+      ],
+      "observed": [
+        {
+          "id": "0x6A3",
+          "dlc": 1,
+          "data": "01",
+          "extended": false,
+          "remote": false,
+          "fd": false,
+          "error": false
+        }
+      ]
+    },
+    {
+      "scenario": "confirm",
+      "passed": true,
+      "input_count": 3,
+      "expected_statuses": [
+        "sent",
+        "unsupported",
+        "unsupported"
+      ],
+      "statuses": [
+        "sent",
+        "unsupported",
+        "unsupported"
+      ],
+      "expected": [
+        {
+          "id": "0x6A3",
+          "dlc": 1,
+          "data": "02"
+        }
+      ],
+      "observed": [
+        {
+          "id": "0x6A3",
+          "dlc": 1,
+          "data": "02",
+          "extended": false,
+          "remote": false,
+          "fd": false,
+          "error": false
+        }
+      ]
+    },
+    {
+      "scenario": "bad_xor",
+      "passed": true,
+      "input_count": 1,
+      "expected_statuses": [
+        "invalid_checksum"
+      ],
+      "statuses": [
+        "invalid_checksum"
+      ],
+      "expected": [],
+      "observed": []
+    },
+    {
+      "scenario": "truncated_frame",
+      "passed": true,
+      "input_count": 1,
+      "expected_statuses": [
+        "invalid_length"
+      ],
+      "statuses": [
+        "invalid_length"
+      ],
+      "expected": [],
+      "observed": []
+    },
+    {
+      "scenario": "unknown_command",
+      "passed": true,
+      "input_count": 1,
+      "expected_statuses": [
+        "unsupported"
+      ],
+      "statuses": [
+        "unsupported"
+      ],
+      "expected": [],
+      "observed": []
+    },
+    {
+      "scenario": "wrong_destination",
+      "passed": true,
+      "input_count": 1,
+      "expected_statuses": [
+        "unsupported"
+      ],
+      "statuses": [
+        "unsupported"
+      ],
+      "expected": [],
+      "observed": []
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+[
+  {
+    "case": "e46",
+    "fault": "payload",
+    "received_frames": 5,
+    "expected_frames": 5,
+    "status_errors": 0,
+    "missing": 1,
+    "extra": 1,
+    "differing_positions": [
+      2
+    ]
+  },
+  {
+    "case": "e46",
+    "fault": "drop",
+    "received_frames": 4,
+    "expected_frames": 5,
+    "status_errors": 1,
+    "missing": 1,
+    "extra": 0,
+    "differing_positions": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "case": "can",
+    "fault": "period",
+    "received_frames": 5,
+    "expected_frames": 6,
+    "status_errors": 0,
+    "missing": 3,
+    "extra": 2,
+    "differing_positions": [
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "case": "lin",
+    "fault": "payload",
+    "received_frames": 3,
+    "expected_frames": 3,
+    "status_errors": 0,
+    "missing": 1,
+    "extra": 1,
+    "differing_positions": [
+      2
+    ]
+  },
+  {
+    "case": "lin",
+    "fault": "duplicate",
+    "rejected_before_run": true,
+    "error": "inputs[1] и inputs[3]: условия входных кадров пересекаются"
+  }
+]

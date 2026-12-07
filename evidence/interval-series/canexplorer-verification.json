@@ -1,0 +1,771 @@
+{
+  "canexplorer": "1.11.0",
+  "interface": "udp_multicast",
+  "runs": [
+    {
+      "interval_seconds": 0.0,
+      "repeat": 1,
+      "directory": "interval-01-run-01",
+      "results": [
+        {
+          "profile": "bench",
+          "ibus_inputs": 21,
+          "gateway_log_matches": true,
+          "observed_can": 9,
+          "expected_can": 9,
+          "missing_can": 0,
+          "extra_can": 0,
+          "order_mismatches": 0,
+          "invalid_can_format": 0,
+          "messages": [
+            {
+              "id": "0x6A0",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A0",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A2",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A2",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "02"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A3",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A3",
+              "dlc": 1,
+              "data": "02"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "profile": "nbt-reference",
+          "ibus_inputs": 2,
+          "gateway_log_matches": true,
+          "observed_can": 1,
+          "expected_can": 1,
+          "missing_can": 0,
+          "extra_can": 0,
+          "order_mismatches": 0,
+          "invalid_can_format": 0,
+          "messages": [
+            {
+              "id": "0x12F",
+              "dlc": 8,
+              "data": "B7 5A 8A DD F4 05 30 01"
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "interval_seconds": 0.0,
+      "repeat": 2,
+      "directory": "interval-01-run-02",
+      "results": [
+        {
+          "profile": "bench",
+          "ibus_inputs": 21,
+          "gateway_log_matches": true,
+          "observed_can": 9,
+          "expected_can": 9,
+          "missing_can": 0,
+          "extra_can": 0,
+          "order_mismatches": 0,
+          "invalid_can_format": 0,
+          "messages": [
+            {
+              "id": "0x6A0",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A0",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A2",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A2",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "02"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A3",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A3",
+              "dlc": 1,
+              "data": "02"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "profile": "nbt-reference",
+          "ibus_inputs": 2,
+          "gateway_log_matches": true,
+          "observed_can": 1,
+          "expected_can": 1,
+          "missing_can": 0,
+          "extra_can": 0,
+          "order_mismatches": 0,
+          "invalid_can_format": 0,
+          "messages": [
+            {
+              "id": "0x12F",
+              "dlc": 8,
+              "data": "B7 5A 8A DD F4 05 30 01"
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "interval_seconds": 0.0,
+      "repeat": 3,
+      "directory": "interval-01-run-03",
+      "results": [
+        {
+          "profile": "bench",
+          "ibus_inputs": 21,
+          "gateway_log_matches": true,
+          "observed_can": 9,
+          "expected_can": 9,
+          "missing_can": 0,
+          "extra_can": 0,
+          "order_mismatches": 0,
+          "invalid_can_format": 0,
+          "messages": [
+            {
+              "id": "0x6A0",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A0",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A2",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A2",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "02"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A3",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A3",
+              "dlc": 1,
+              "data": "02"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "profile": "nbt-reference",
+          "ibus_inputs": 2,
+          "gateway_log_matches": true,
+          "observed_can": 1,
+          "expected_can": 1,
+          "missing_can": 0,
+          "extra_can": 0,
+          "order_mismatches": 0,
+          "invalid_can_format": 0,
+          "messages": [
+            {
+              "id": "0x12F",
+              "dlc": 8,
+              "data": "B7 5A 8A DD F4 05 30 01"
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "interval_seconds": 0.01,
+      "repeat": 1,
+      "directory": "interval-02-run-01",
+      "results": [
+        {
+          "profile": "bench",
+          "ibus_inputs": 21,
+          "gateway_log_matches": true,
+          "observed_can": 9,
+          "expected_can": 9,
+          "missing_can": 0,
+          "extra_can": 0,
+          "order_mismatches": 0,
+          "invalid_can_format": 0,
+          "messages": [
+            {
+              "id": "0x6A0",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A0",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A2",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A2",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "02"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A3",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A3",
+              "dlc": 1,
+              "data": "02"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "profile": "nbt-reference",
+          "ibus_inputs": 2,
+          "gateway_log_matches": true,
+          "observed_can": 1,
+          "expected_can": 1,
+          "missing_can": 0,
+          "extra_can": 0,
+          "order_mismatches": 0,
+          "invalid_can_format": 0,
+          "messages": [
+            {
+              "id": "0x12F",
+              "dlc": 8,
+              "data": "B7 5A 8A DD F4 05 30 01"
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "interval_seconds": 0.01,
+      "repeat": 2,
+      "directory": "interval-02-run-02",
+      "results": [
+        {
+          "profile": "bench",
+          "ibus_inputs": 21,
+          "gateway_log_matches": true,
+          "observed_can": 9,
+          "expected_can": 9,
+          "missing_can": 0,
+          "extra_can": 0,
+          "order_mismatches": 0,
+          "invalid_can_format": 0,
+          "messages": [
+            {
+              "id": "0x6A0",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A0",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A2",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A2",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "02"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A3",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A3",
+              "dlc": 1,
+              "data": "02"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "profile": "nbt-reference",
+          "ibus_inputs": 2,
+          "gateway_log_matches": true,
+          "observed_can": 1,
+          "expected_can": 1,
+          "missing_can": 0,
+          "extra_can": 0,
+          "order_mismatches": 0,
+          "invalid_can_format": 0,
+          "messages": [
+            {
+              "id": "0x12F",
+              "dlc": 8,
+              "data": "B7 5A 8A DD F4 05 30 01"
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "interval_seconds": 0.01,
+      "repeat": 3,
+      "directory": "interval-02-run-03",
+      "results": [
+        {
+          "profile": "bench",
+          "ibus_inputs": 21,
+          "gateway_log_matches": true,
+          "observed_can": 9,
+          "expected_can": 9,
+          "missing_can": 0,
+          "extra_can": 0,
+          "order_mismatches": 0,
+          "invalid_can_format": 0,
+          "messages": [
+            {
+              "id": "0x6A0",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A0",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A2",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A2",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "02"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A3",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A3",
+              "dlc": 1,
+              "data": "02"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "profile": "nbt-reference",
+          "ibus_inputs": 2,
+          "gateway_log_matches": true,
+          "observed_can": 1,
+          "expected_can": 1,
+          "missing_can": 0,
+          "extra_can": 0,
+          "order_mismatches": 0,
+          "invalid_can_format": 0,
+          "messages": [
+            {
+              "id": "0x12F",
+              "dlc": 8,
+              "data": "B7 5A 8A DD F4 05 30 01"
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "interval_seconds": 0.04,
+      "repeat": 1,
+      "directory": "interval-03-run-01",
+      "results": [
+        {
+          "profile": "bench",
+          "ibus_inputs": 21,
+          "gateway_log_matches": true,
+          "observed_can": 9,
+          "expected_can": 9,
+          "missing_can": 0,
+          "extra_can": 0,
+          "order_mismatches": 0,
+          "invalid_can_format": 0,
+          "messages": [
+            {
+              "id": "0x6A0",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A0",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A2",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A2",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "02"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A3",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A3",
+              "dlc": 1,
+              "data": "02"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "profile": "nbt-reference",
+          "ibus_inputs": 2,
+          "gateway_log_matches": true,
+          "observed_can": 1,
+          "expected_can": 1,
+          "missing_can": 0,
+          "extra_can": 0,
+          "order_mismatches": 0,
+          "invalid_can_format": 0,
+          "messages": [
+            {
+              "id": "0x12F",
+              "dlc": 8,
+              "data": "B7 5A 8A DD F4 05 30 01"
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "interval_seconds": 0.04,
+      "repeat": 2,
+      "directory": "interval-03-run-02",
+      "results": [
+        {
+          "profile": "bench",
+          "ibus_inputs": 21,
+          "gateway_log_matches": true,
+          "observed_can": 9,
+          "expected_can": 9,
+          "missing_can": 0,
+          "extra_can": 0,
+          "order_mismatches": 0,
+          "invalid_can_format": 0,
+          "messages": [
+            {
+              "id": "0x6A0",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A0",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A2",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A2",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "02"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A3",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A3",
+              "dlc": 1,
+              "data": "02"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "profile": "nbt-reference",
+          "ibus_inputs": 2,
+          "gateway_log_matches": true,
+          "observed_can": 1,
+          "expected_can": 1,
+          "missing_can": 0,
+          "extra_can": 0,
+          "order_mismatches": 0,
+          "invalid_can_format": 0,
+          "messages": [
+            {
+              "id": "0x12F",
+              "dlc": 8,
+              "data": "B7 5A 8A DD F4 05 30 01"
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "interval_seconds": 0.04,
+      "repeat": 3,
+      "directory": "interval-03-run-03",
+      "results": [
+        {
+          "profile": "bench",
+          "ibus_inputs": 21,
+          "gateway_log_matches": true,
+          "observed_can": 9,
+          "expected_can": 9,
+          "missing_can": 0,
+          "extra_can": 0,
+          "order_mismatches": 0,
+          "invalid_can_format": 0,
+          "messages": [
+            {
+              "id": "0x6A0",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A0",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A2",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A2",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "00"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "02"
+            },
+            {
+              "id": "0x6A1",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A3",
+              "dlc": 1,
+              "data": "01"
+            },
+            {
+              "id": "0x6A3",
+              "dlc": 1,
+              "data": "02"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "profile": "nbt-reference",
+          "ibus_inputs": 2,
+          "gateway_log_matches": true,
+          "observed_can": 1,
+          "expected_can": 1,
+          "missing_can": 0,
+          "extra_can": 0,
+          "order_mismatches": 0,
+          "invalid_can_format": 0,
+          "messages": [
+            {
+              "id": "0x12F",
+              "dlc": 8,
+              "data": "B7 5A 8A DD F4 05 30 01"
+            }
+          ],
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

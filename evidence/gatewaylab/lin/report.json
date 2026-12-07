@@ -1,0 +1,193 @@
+{
+  "profile": "Учебный выключатель LIN → блок CAN",
+  "scenario": "Опрос датчика LIN и отправка в CAN",
+  "source": "lin",
+  "duration_ms": 300,
+  "passed": true,
+  "inputs": 7,
+  "expected_frames": 3,
+  "received_frames": 3,
+  "status_errors": 0,
+  "missing": 0,
+  "extra": 0,
+  "decisions": [
+    {
+      "at_ms": 0,
+      "label": "Выключатель отпущен",
+      "input": {
+        "header": "BREAK 55 E2",
+        "response": "A0 7C"
+      },
+      "status": "sent",
+      "expected_status": "sent",
+      "event": {
+        "signal": "switch",
+        "value": "inactive"
+      },
+      "output": {
+        "id": "560",
+        "dlc": 1,
+        "data": "00"
+      }
+    },
+    {
+      "at_ms": 50,
+      "label": "Выключатель нажат",
+      "input": {
+        "header": "BREAK 55 E2",
+        "response": "A1 7B"
+      },
+      "status": "sent",
+      "expected_status": "sent",
+      "event": {
+        "signal": "switch",
+        "value": "active"
+      },
+      "output": {
+        "id": "560",
+        "dlc": 1,
+        "data": "01"
+      }
+    },
+    {
+      "at_ms": 100,
+      "label": "Подчинённый узел молчит",
+      "input": {
+        "header": "BREAK 55 E2",
+        "response": null
+      },
+      "status": "no_response",
+      "expected_status": "no_response",
+      "event": null,
+      "output": null
+    },
+    {
+      "at_ms": 150,
+      "label": "Повреждение контрольной суммы",
+      "input": {
+        "header": "BREAK 55 E2",
+        "response": "A1 7A"
+      },
+      "status": "invalid_checksum",
+      "expected_status": "invalid_checksum",
+      "event": null,
+      "output": null
+    },
+    {
+      "at_ms": 200,
+      "label": "Повреждение PID заголовка",
+      "input": {
+        "header": "BREAK 55 A2",
+        "response": null
+      },
+      "status": "invalid_pid",
+      "expected_status": "invalid_pid",
+      "event": null,
+      "output": null
+    },
+    {
+      "at_ms": 250,
+      "label": "Выключатель снова отпущен",
+      "input": {
+        "header": "BREAK 55 E2",
+        "response": "A0 7C"
+      },
+      "status": "sent",
+      "expected_status": "sent",
+      "event": {
+        "signal": "switch",
+        "value": "inactive"
+      },
+      "output": {
+        "id": "560",
+        "dlc": 1,
+        "data": "00"
+      }
+    },
+    {
+      "at_ms": 300,
+      "label": "Значение вне профиля",
+      "input": {
+        "header": "BREAK 55 E2",
+        "response": "A2 7A"
+      },
+      "status": "unsupported",
+      "expected_status": "unsupported",
+      "event": null,
+      "output": null
+    }
+  ],
+  "emissions": [
+    {
+      "at_ms": 0,
+      "id": "560",
+      "dlc": 1,
+      "data": "00",
+      "signal": "switch",
+      "reason": "event"
+    },
+    {
+      "at_ms": 50,
+      "id": "560",
+      "dlc": 1,
+      "data": "01",
+      "signal": "switch",
+      "reason": "event"
+    },
+    {
+      "at_ms": 250,
+      "id": "560",
+      "dlc": 1,
+      "data": "00",
+      "signal": "switch",
+      "reason": "event"
+    }
+  ],
+  "trace": [
+    {
+      "expected": {
+        "at_ms": 0,
+        "id": "560",
+        "dlc": 1,
+        "data": "00"
+      },
+      "observed": {
+        "at_ms": 0,
+        "id": "560",
+        "dlc": 1,
+        "data": "00"
+      },
+      "match": true
+    },
+    {
+      "expected": {
+        "at_ms": 50,
+        "id": "560",
+        "dlc": 1,
+        "data": "01"
+      },
+      "observed": {
+        "at_ms": 50,
+        "id": "560",
+        "dlc": 1,
+        "data": "01"
+      },
+      "match": true
+    },
+    {
+      "expected": {
+        "at_ms": 250,
+        "id": "560",
+        "dlc": 1,
+        "data": "00"
+      },
+      "observed": {
+        "at_ms": 250,
+        "id": "560",
+        "dlc": 1,
+        "data": "00"
+      },
+      "match": true
+    }
+  ]
+}

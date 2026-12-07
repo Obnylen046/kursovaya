@@ -1,0 +1,90 @@
+{
+  "profile": "bench",
+  "interface": "virtual",
+  "passed": 3,
+  "scenarios": 3,
+  "ibus_inputs": 7,
+  "expected_can": 2,
+  "observed_can": 2,
+  "results": [
+    {
+      "scenario": "menu",
+      "passed": true,
+      "input_count": 3,
+      "expected_statuses": [
+        "sent",
+        "unsupported",
+        "unsupported"
+      ],
+      "statuses": [
+        "sent",
+        "unsupported",
+        "unsupported"
+      ],
+      "expected": [
+        {
+          "id": "0x6A3",
+          "dlc": 1,
+          "data": "01"
+        }
+      ],
+      "observed": [
+        {
+          "id": "0x6A3",
+          "dlc": 1,
+          "data": "01",
+          "extended": false,
+          "remote": false,
+          "fd": false,
+          "error": false
+        }
+      ]
+    },
+    {
+      "scenario": "bad_xor",
+      "passed": true,
+      "input_count": 1,
+      "expected_statuses": [
+        "invalid_checksum"
+      ],
+      "statuses": [
+        "invalid_checksum"
+      ],
+      "expected": [],
+      "observed": []
+    },
+    {
+      "scenario": "confirm",
+      "passed": true,
+      "input_count": 3,
+      "expected_statuses": [
+        "sent",
+        "unsupported",
+        "unsupported"
+      ],
+      "statuses": [
+        "sent",
+        "unsupported",
+        "unsupported"
+      ],
+      "expected": [
+        {
+          "id": "0x6A3",
+          "dlc": 1,
+          "data": "02"
+        }
+      ],
+      "observed": [
+        {
+          "id": "0x6A3",
+          "dlc": 1,
+          "data": "02",
+          "extended": false,
+          "remote": false,
+          "fd": false,
+          "error": false
+        }
+      ]
+    }
+  ]
+}

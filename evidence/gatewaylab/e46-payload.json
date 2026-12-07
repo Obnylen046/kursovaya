@@ -1,0 +1,285 @@
+{
+  "profile": "Панель BMW E46 → модель мультимедиа",
+  "scenario": "Панель E46 и виртуальная мультимедиа",
+  "source": "ibus",
+  "duration_ms": 250,
+  "passed": false,
+  "inputs": 10,
+  "expected_frames": 5,
+  "received_frames": 5,
+  "status_errors": 0,
+  "missing": 1,
+  "extra": 1,
+  "decisions": [
+    {
+      "at_ms": 0,
+      "label": "Режим ACC",
+      "input": {
+        "packet": "80 04 BF 11 01 2B"
+      },
+      "status": "sent",
+      "expected_status": "sent",
+      "event": {
+        "signal": "power",
+        "value": "accessory"
+      },
+      "output": {
+        "id": "6A1",
+        "dlc": 1,
+        "data": "02"
+      }
+    },
+    {
+      "at_ms": 20,
+      "label": "MENU: нажатие",
+      "input": {
+        "packet": "F0 04 FF 48 34 77"
+      },
+      "status": "sent",
+      "expected_status": "sent",
+      "event": {
+        "signal": "menu",
+        "value": "press"
+      },
+      "output": {
+        "id": "6A3",
+        "dlc": 1,
+        "data": "02"
+      }
+    },
+    {
+      "at_ms": 60,
+      "label": "MENU: удержание",
+      "input": {
+        "packet": "F0 04 FF 48 74 37"
+      },
+      "status": "ignored",
+      "expected_status": "ignored",
+      "event": {
+        "signal": "menu",
+        "value": "hold"
+      },
+      "output": null
+    },
+    {
+      "at_ms": 80,
+      "label": "MENU: отпускание",
+      "input": {
+        "packet": "F0 04 FF 48 B4 F7"
+      },
+      "status": "ignored",
+      "expected_status": "ignored",
+      "event": {
+        "signal": "menu",
+        "value": "release"
+      },
+      "output": null
+    },
+    {
+      "at_ms": 100,
+      "label": "MENU: ошибка XOR",
+      "input": {
+        "packet": "F0 04 FF 48 34 76"
+      },
+      "status": "invalid_checksum",
+      "expected_status": "invalid_checksum",
+      "event": null,
+      "output": null
+    },
+    {
+      "at_ms": 110,
+      "label": "Укороченный пакет",
+      "input": {
+        "packet": "F0 04 FF 48 34"
+      },
+      "status": "invalid_length",
+      "expected_status": "invalid_length",
+      "event": null,
+      "output": null
+    },
+    {
+      "at_ms": 120,
+      "label": "Неизвестная команда",
+      "input": {
+        "packet": "50 04 68 33 11 1E"
+      },
+      "status": "unsupported",
+      "expected_status": "unsupported",
+      "event": null,
+      "output": null
+    },
+    {
+      "at_ms": 150,
+      "label": "Подтверждение",
+      "input": {
+        "packet": "F0 04 3B 48 05 82"
+      },
+      "status": "sent",
+      "expected_status": "sent",
+      "event": {
+        "signal": "confirm",
+        "value": "press"
+      },
+      "output": {
+        "id": "6A3",
+        "dlc": 1,
+        "data": "02"
+      }
+    },
+    {
+      "at_ms": 180,
+      "label": "Зажигание включено",
+      "input": {
+        "packet": "80 04 BF 11 03 29"
+      },
+      "status": "sent",
+      "expected_status": "sent",
+      "event": {
+        "signal": "power",
+        "value": "on"
+      },
+      "output": {
+        "id": "6A1",
+        "dlc": 1,
+        "data": "01"
+      }
+    },
+    {
+      "at_ms": 230,
+      "label": "Питание выключено",
+      "input": {
+        "packet": "80 04 BF 11 00 2A"
+      },
+      "status": "sent",
+      "expected_status": "sent",
+      "event": {
+        "signal": "power",
+        "value": "off"
+      },
+      "output": {
+        "id": "6A1",
+        "dlc": 1,
+        "data": "00"
+      }
+    }
+  ],
+  "emissions": [
+    {
+      "at_ms": 0,
+      "id": "6A1",
+      "dlc": 1,
+      "data": "02",
+      "signal": "power",
+      "reason": "event"
+    },
+    {
+      "at_ms": 20,
+      "id": "6A3",
+      "dlc": 1,
+      "data": "02",
+      "signal": "menu",
+      "reason": "event"
+    },
+    {
+      "at_ms": 150,
+      "id": "6A3",
+      "dlc": 1,
+      "data": "02",
+      "signal": "confirm",
+      "reason": "event"
+    },
+    {
+      "at_ms": 180,
+      "id": "6A1",
+      "dlc": 1,
+      "data": "01",
+      "signal": "power",
+      "reason": "event"
+    },
+    {
+      "at_ms": 230,
+      "id": "6A1",
+      "dlc": 1,
+      "data": "00",
+      "signal": "power",
+      "reason": "event"
+    }
+  ],
+  "trace": [
+    {
+      "expected": {
+        "at_ms": 0,
+        "id": "6A1",
+        "dlc": 1,
+        "data": "02"
+      },
+      "observed": {
+        "at_ms": 0,
+        "id": "6A1",
+        "dlc": 1,
+        "data": "02"
+      },
+      "match": true
+    },
+    {
+      "expected": {
+        "at_ms": 20,
+        "id": "6A3",
+        "dlc": 1,
+        "data": "01"
+      },
+      "observed": {
+        "at_ms": 20,
+        "id": "6A3",
+        "dlc": 1,
+        "data": "02"
+      },
+      "match": false
+    },
+    {
+      "expected": {
+        "at_ms": 150,
+        "id": "6A3",
+        "dlc": 1,
+        "data": "02"
+      },
+      "observed": {
+        "at_ms": 150,
+        "id": "6A3",
+        "dlc": 1,
+        "data": "02"
+      },
+      "match": true
+    },
+    {
+      "expected": {
+        "at_ms": 180,
+        "id": "6A1",
+        "dlc": 1,
+        "data": "01"
+      },
+      "observed": {
+        "at_ms": 180,
+        "id": "6A1",
+        "dlc": 1,
+        "data": "01"
+      },
+      "match": true
+    },
+    {
+      "expected": {
+        "at_ms": 230,
+        "id": "6A1",
+        "dlc": 1,
+        "data": "00"
+      },
+      "observed": {
+        "at_ms": 230,
+        "id": "6A1",
+        "dlc": 1,
+        "data": "00"
+      },
+      "match": true
+    }
+  ]
+}

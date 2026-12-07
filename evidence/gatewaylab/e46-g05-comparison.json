@@ -1,0 +1,1249 @@
+{
+  "normal": {
+    "case": "normal",
+    "settings": {
+      "destination": "infotainment",
+      "actions": [
+        "menu",
+        "volume"
+      ],
+      "timeout_ms": 200
+    },
+    "direct": {
+      "trace": [
+        {
+          "at_ms": 0,
+          "input": "Режим ACC",
+          "packet": "80 04 BF 11 01 2B",
+          "decision": "Состояние питания",
+          "frame": {
+            "id": "6A1",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 0,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 20,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A3",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 40,
+          "input": "MENU · отпускание",
+          "packet": "F0 04 FF 48 B4 F7",
+          "decision": "Завершение или удержание нажатия",
+          "frame": null,
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 60,
+          "input": "Громкость +",
+          "packet": "50 04 68 32 11 1F",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A0",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 11,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 80,
+          "input": "Нажатие правой ручки",
+          "packet": "F0 04 3B 48 05 82",
+          "decision": "Функция отключена",
+          "frame": null,
+          "receiver": {
+            "powered": true,
+            "volume": 11,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 100,
+          "input": "Выключение",
+          "packet": "80 04 BF 11 00 2A",
+          "decision": "Состояние питания",
+          "frame": {
+            "id": "6A1",
+            "dlc": 1,
+            "data": "00"
+          },
+          "receiver": {
+            "powered": false,
+            "volume": 11,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        }
+      ],
+      "receiver": {
+        "powered": false,
+        "volume": 11,
+        "menus": 1,
+        "confirmations": 0,
+        "ignored": 0
+      }
+    },
+    "stateful": {
+      "trace": [
+        {
+          "at_ms": 0,
+          "input": "Режим ACC",
+          "packet": "80 04 BF 11 01 2B",
+          "decision": "Состояние питания",
+          "frame": {
+            "id": "6A1",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 0,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 20,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A3",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 40,
+          "input": "MENU · отпускание",
+          "packet": "F0 04 FF 48 B4 F7",
+          "decision": "Завершение или удержание нажатия",
+          "frame": null,
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 60,
+          "input": "Громкость +",
+          "packet": "50 04 68 32 11 1F",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A0",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 11,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 80,
+          "input": "Нажатие правой ручки",
+          "packet": "F0 04 3B 48 05 82",
+          "decision": "Функция отключена",
+          "frame": null,
+          "receiver": {
+            "powered": true,
+            "volume": 11,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 100,
+          "input": "Выключение",
+          "packet": "80 04 BF 11 00 2A",
+          "decision": "Состояние питания",
+          "frame": {
+            "id": "6A1",
+            "dlc": 1,
+            "data": "00"
+          },
+          "receiver": {
+            "powered": false,
+            "volume": 11,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        }
+      ],
+      "receiver": {
+        "powered": false,
+        "volume": 11,
+        "menus": 1,
+        "confirmations": 0,
+        "ignored": 0
+      }
+    }
+  },
+  "duplicate": {
+    "case": "duplicate",
+    "settings": {
+      "destination": "infotainment",
+      "actions": [
+        "menu",
+        "volume"
+      ],
+      "timeout_ms": 200
+    },
+    "direct": {
+      "trace": [
+        {
+          "at_ms": 0,
+          "input": "Режим ACC",
+          "packet": "80 04 BF 11 01 2B",
+          "decision": "Состояние питания",
+          "frame": {
+            "id": "6A1",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 0,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 20,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A3",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 30,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A3",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 2,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 60,
+          "input": "MENU · отпускание",
+          "packet": "F0 04 FF 48 B4 F7",
+          "decision": "Завершение или удержание нажатия",
+          "frame": null,
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 2,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 80,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A3",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 3,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        }
+      ],
+      "receiver": {
+        "powered": true,
+        "volume": 10,
+        "menus": 3,
+        "confirmations": 0,
+        "ignored": 0
+      }
+    },
+    "stateful": {
+      "trace": [
+        {
+          "at_ms": 0,
+          "input": "Режим ACC",
+          "packet": "80 04 BF 11 01 2B",
+          "decision": "Состояние питания",
+          "frame": {
+            "id": "6A1",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 0,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 20,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A3",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 30,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Повтор того же нажатия",
+          "frame": null,
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 60,
+          "input": "MENU · отпускание",
+          "packet": "F0 04 FF 48 B4 F7",
+          "decision": "Завершение или удержание нажатия",
+          "frame": null,
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 80,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A3",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 2,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        }
+      ],
+      "receiver": {
+        "powered": true,
+        "volume": 10,
+        "menus": 2,
+        "confirmations": 0,
+        "ignored": 0
+      }
+    }
+  },
+  "missing_release": {
+    "case": "missing_release",
+    "settings": {
+      "destination": "infotainment",
+      "actions": [
+        "menu",
+        "volume"
+      ],
+      "timeout_ms": 200
+    },
+    "direct": {
+      "trace": [
+        {
+          "at_ms": 0,
+          "input": "Режим ACC",
+          "packet": "80 04 BF 11 01 2B",
+          "decision": "Состояние питания",
+          "frame": {
+            "id": "6A1",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 0,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 20,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A3",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 60,
+          "input": "MENU · удержание",
+          "packet": "F0 04 FF 48 74 37",
+          "decision": "Завершение или удержание нажатия",
+          "frame": null,
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 100,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A3",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 2,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 320,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A3",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 3,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        }
+      ],
+      "receiver": {
+        "powered": true,
+        "volume": 10,
+        "menus": 3,
+        "confirmations": 0,
+        "ignored": 0
+      }
+    },
+    "stateful": {
+      "trace": [
+        {
+          "at_ms": 0,
+          "input": "Режим ACC",
+          "packet": "80 04 BF 11 01 2B",
+          "decision": "Состояние питания",
+          "frame": {
+            "id": "6A1",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 0,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 20,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A3",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 60,
+          "input": "MENU · удержание",
+          "packet": "F0 04 FF 48 74 37",
+          "decision": "Завершение или удержание нажатия",
+          "frame": null,
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 100,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Повтор того же нажатия",
+          "frame": null,
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 320,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A3",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 2,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        }
+      ],
+      "receiver": {
+        "powered": true,
+        "volume": 10,
+        "menus": 2,
+        "confirmations": 0,
+        "ignored": 0
+      }
+    }
+  },
+  "off": {
+    "case": "off",
+    "settings": {
+      "destination": "infotainment",
+      "actions": [
+        "menu",
+        "volume"
+      ],
+      "timeout_ms": 200
+    },
+    "direct": {
+      "trace": [
+        {
+          "at_ms": 0,
+          "input": "Громкость +",
+          "packet": "50 04 68 32 11 1F",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A0",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": false,
+            "volume": 10,
+            "menus": 0,
+            "confirmations": 0,
+            "ignored": 1
+          }
+        },
+        {
+          "at_ms": 10,
+          "input": "Режим ACC",
+          "packet": "80 04 BF 11 01 2B",
+          "decision": "Состояние питания",
+          "frame": {
+            "id": "6A1",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 0,
+            "confirmations": 0,
+            "ignored": 1
+          }
+        },
+        {
+          "at_ms": 30,
+          "input": "Выключение",
+          "packet": "80 04 BF 11 00 2A",
+          "decision": "Состояние питания",
+          "frame": {
+            "id": "6A1",
+            "dlc": 1,
+            "data": "00"
+          },
+          "receiver": {
+            "powered": false,
+            "volume": 10,
+            "menus": 0,
+            "confirmations": 0,
+            "ignored": 1
+          }
+        },
+        {
+          "at_ms": 50,
+          "input": "Громкость +",
+          "packet": "50 04 68 32 11 1F",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A0",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": false,
+            "volume": 10,
+            "menus": 0,
+            "confirmations": 0,
+            "ignored": 2
+          }
+        }
+      ],
+      "receiver": {
+        "powered": false,
+        "volume": 10,
+        "menus": 0,
+        "confirmations": 0,
+        "ignored": 2
+      }
+    },
+    "stateful": {
+      "trace": [
+        {
+          "at_ms": 0,
+          "input": "Громкость +",
+          "packet": "50 04 68 32 11 1F",
+          "decision": "Мультимедиа выключена",
+          "frame": null,
+          "receiver": {
+            "powered": false,
+            "volume": 10,
+            "menus": 0,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 10,
+          "input": "Режим ACC",
+          "packet": "80 04 BF 11 01 2B",
+          "decision": "Состояние питания",
+          "frame": {
+            "id": "6A1",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 0,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 30,
+          "input": "Выключение",
+          "packet": "80 04 BF 11 00 2A",
+          "decision": "Состояние питания",
+          "frame": {
+            "id": "6A1",
+            "dlc": 1,
+            "data": "00"
+          },
+          "receiver": {
+            "powered": false,
+            "volume": 10,
+            "menus": 0,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 50,
+          "input": "Громкость +",
+          "packet": "50 04 68 32 11 1F",
+          "decision": "Мультимедиа выключена",
+          "frame": null,
+          "receiver": {
+            "powered": false,
+            "volume": 10,
+            "menus": 0,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        }
+      ],
+      "receiver": {
+        "powered": false,
+        "volume": 10,
+        "menus": 0,
+        "confirmations": 0,
+        "ignored": 0
+      }
+    }
+  },
+  "missing_release_timeout_400": {
+    "case": "missing_release",
+    "settings": {
+      "destination": "infotainment",
+      "actions": [
+        "menu",
+        "volume"
+      ],
+      "timeout_ms": 400
+    },
+    "direct": {
+      "trace": [
+        {
+          "at_ms": 0,
+          "input": "Режим ACC",
+          "packet": "80 04 BF 11 01 2B",
+          "decision": "Состояние питания",
+          "frame": {
+            "id": "6A1",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 0,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 20,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A3",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 60,
+          "input": "MENU · удержание",
+          "packet": "F0 04 FF 48 74 37",
+          "decision": "Завершение или удержание нажатия",
+          "frame": null,
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 100,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A3",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 2,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 320,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A3",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 3,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        }
+      ],
+      "receiver": {
+        "powered": true,
+        "volume": 10,
+        "menus": 3,
+        "confirmations": 0,
+        "ignored": 0
+      }
+    },
+    "stateful": {
+      "trace": [
+        {
+          "at_ms": 0,
+          "input": "Режим ACC",
+          "packet": "80 04 BF 11 01 2B",
+          "decision": "Состояние питания",
+          "frame": {
+            "id": "6A1",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 0,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 20,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A3",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 60,
+          "input": "MENU · удержание",
+          "packet": "F0 04 FF 48 74 37",
+          "decision": "Завершение или удержание нажатия",
+          "frame": null,
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 100,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Повтор того же нажатия",
+          "frame": null,
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 320,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Повтор того же нажатия",
+          "frame": null,
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        }
+      ],
+      "receiver": {
+        "powered": true,
+        "volume": 10,
+        "menus": 1,
+        "confirmations": 0,
+        "ignored": 0
+      }
+    }
+  },
+  "confirmation_enabled": {
+    "case": "normal",
+    "settings": {
+      "destination": "infotainment",
+      "actions": [
+        "menu",
+        "volume",
+        "confirm"
+      ],
+      "timeout_ms": 200
+    },
+    "direct": {
+      "trace": [
+        {
+          "at_ms": 0,
+          "input": "Режим ACC",
+          "packet": "80 04 BF 11 01 2B",
+          "decision": "Состояние питания",
+          "frame": {
+            "id": "6A1",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 0,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 20,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A3",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 40,
+          "input": "MENU · отпускание",
+          "packet": "F0 04 FF 48 B4 F7",
+          "decision": "Завершение или удержание нажатия",
+          "frame": null,
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 60,
+          "input": "Громкость +",
+          "packet": "50 04 68 32 11 1F",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A0",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 11,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 80,
+          "input": "Нажатие правой ручки",
+          "packet": "F0 04 3B 48 05 82",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A3",
+            "dlc": 1,
+            "data": "02"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 11,
+            "menus": 1,
+            "confirmations": 1,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 100,
+          "input": "Выключение",
+          "packet": "80 04 BF 11 00 2A",
+          "decision": "Состояние питания",
+          "frame": {
+            "id": "6A1",
+            "dlc": 1,
+            "data": "00"
+          },
+          "receiver": {
+            "powered": false,
+            "volume": 11,
+            "menus": 1,
+            "confirmations": 1,
+            "ignored": 0
+          }
+        }
+      ],
+      "receiver": {
+        "powered": false,
+        "volume": 11,
+        "menus": 1,
+        "confirmations": 1,
+        "ignored": 0
+      }
+    },
+    "stateful": {
+      "trace": [
+        {
+          "at_ms": 0,
+          "input": "Режим ACC",
+          "packet": "80 04 BF 11 01 2B",
+          "decision": "Состояние питания",
+          "frame": {
+            "id": "6A1",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 0,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 20,
+          "input": "MENU · нажатие",
+          "packet": "F0 04 FF 48 34 77",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A3",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 40,
+          "input": "MENU · отпускание",
+          "packet": "F0 04 FF 48 B4 F7",
+          "decision": "Завершение или удержание нажатия",
+          "frame": null,
+          "receiver": {
+            "powered": true,
+            "volume": 10,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 60,
+          "input": "Громкость +",
+          "packet": "50 04 68 32 11 1F",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A0",
+            "dlc": 1,
+            "data": "01"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 11,
+            "menus": 1,
+            "confirmations": 0,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 80,
+          "input": "Нажатие правой ручки",
+          "packet": "F0 04 3B 48 05 82",
+          "decision": "Команда отправлена",
+          "frame": {
+            "id": "6A3",
+            "dlc": 1,
+            "data": "02"
+          },
+          "receiver": {
+            "powered": true,
+            "volume": 11,
+            "menus": 1,
+            "confirmations": 1,
+            "ignored": 0
+          }
+        },
+        {
+          "at_ms": 100,
+          "input": "Выключение",
+          "packet": "80 04 BF 11 00 2A",
+          "decision": "Состояние питания",
+          "frame": {
+            "id": "6A1",
+            "dlc": 1,
+            "data": "00"
+          },
+          "receiver": {
+            "powered": false,
+            "volume": 11,
+            "menus": 1,
+            "confirmations": 1,
+            "ignored": 0
+          }
+        }
+      ],
+      "receiver": {
+        "powered": false,
+        "volume": 11,
+        "menus": 1,
+        "confirmations": 1,
+        "ignored": 0
+      }
+    }
+  },
+  "wrong_port": {
+    "status": "rejected",
+    "error": "Маршрут отклонён: запись разрешена только в сегмент мультимедиа."
+  }
+}

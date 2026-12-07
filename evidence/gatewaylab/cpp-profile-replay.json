@@ -1,0 +1,157 @@
+{
+  "request": {
+    "case": "interactive",
+    "steps": [
+      {
+        "at_ms": 10,
+        "action": "volume"
+      }
+    ],
+    "settings": {
+      "destination": "infotainment",
+      "actions": [
+        "menu",
+        "volume",
+        "confirm"
+      ],
+      "timeout_ms": 200,
+      "return_delay_ms": 25
+    }
+  },
+  "modified_profile": {
+    "name": "I/K-Bus → CAN, учебный профиль сопряжения",
+    "input_protocol": "ibus",
+    "output_protocol": "classic_can",
+    "scope": "virtual_model",
+    "rules": [
+      {
+        "packet": "80 04 BF 11 00 2A",
+        "signal": "power",
+        "value": "off",
+        "output": {
+          "id": "6A1",
+          "data": "00"
+        }
+      },
+      {
+        "packet": "80 04 BF 11 01 2B",
+        "signal": "power",
+        "value": "accessory",
+        "output": {
+          "id": "6A1",
+          "data": "01"
+        }
+      },
+      {
+        "packet": "80 04 BF 11 03 29",
+        "signal": "power",
+        "value": "on",
+        "output": {
+          "id": "6A1",
+          "data": "01"
+        }
+      },
+      {
+        "packet": "F0 04 FF 48 34 77",
+        "signal": "menu",
+        "value": "press",
+        "output": {
+          "id": "6A3",
+          "data": "01"
+        }
+      },
+      {
+        "packet": "F0 04 FF 48 74 37",
+        "signal": "menu",
+        "value": "hold"
+      },
+      {
+        "packet": "F0 04 FF 48 B4 F7",
+        "signal": "menu",
+        "value": "release"
+      },
+      {
+        "packet": "50 04 68 32 11 1F",
+        "signal": "volume",
+        "value": "press",
+        "output": {
+          "id": "602",
+          "data": "B7"
+        }
+      },
+      {
+        "packet": "F0 04 3B 48 05 82",
+        "signal": "confirm",
+        "value": "press",
+        "output": {
+          "id": "6A3",
+          "data": "02"
+        }
+      }
+    ]
+  },
+  "original": {
+    "at_ms": 10,
+    "input": "Громкость +",
+    "packet": "50 04 68 32 11 1F",
+    "origin": "panel",
+    "decision": "Команда отправлена",
+    "frame": {
+      "id": "6A0",
+      "dlc": 1,
+      "data": "01"
+    },
+    "receiver": {
+      "powered": true,
+      "volume": 11,
+      "menus": 0,
+      "confirmations": 0,
+      "ignored": 0
+    },
+    "path": "can",
+    "event": {
+      "signal": "volume",
+      "value": "press"
+    },
+    "view": "Новая мультимедиа",
+    "display_state": {
+      "available": true,
+      "selected": "donor",
+      "switch_at_ms": null,
+      "returned_at_ms": null,
+      "factory_menus": 0
+    }
+  },
+  "modified": {
+    "at_ms": 10,
+    "input": "Громкость +",
+    "packet": "50 04 68 32 11 1F",
+    "origin": "panel",
+    "decision": "Команда отправлена",
+    "frame": {
+      "id": "602",
+      "dlc": 1,
+      "data": "B7"
+    },
+    "receiver": {
+      "powered": true,
+      "volume": 10,
+      "menus": 0,
+      "confirmations": 0,
+      "ignored": 1
+    },
+    "path": "can",
+    "event": {
+      "signal": "volume",
+      "value": "press"
+    },
+    "view": "Новая мультимедиа",
+    "display_state": {
+      "available": true,
+      "selected": "donor",
+      "switch_at_ms": null,
+      "returned_at_ms": null,
+      "factory_menus": 0
+    }
+  }
+}

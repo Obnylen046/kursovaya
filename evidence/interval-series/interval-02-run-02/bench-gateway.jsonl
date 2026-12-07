@@ -1,0 +1,21 @@
+{"line": 1, "ibus": "50 04 68 32 11 1F", "status": "sent", "event": "volume_up", "can": {"id": "0x6A0", "dlc": 1, "data": "01", "extended": false, "remote": false, "fd": false, "error": false}}
+{"line": 2, "ibus": "50 04 68 32 10 1E", "status": "sent", "event": "volume_down", "can": {"id": "0x6A0", "dlc": 1, "data": "00", "extended": false, "remote": false, "fd": false, "error": false}}
+{"line": 3, "ibus": "50 04 68 3B 01 06", "status": "sent", "event": "next_track", "can": {"id": "0x6A2", "dlc": 1, "data": "01", "extended": false, "remote": false, "fd": false, "error": false}}
+{"line": 4, "ibus": "50 04 68 3B 11 16", "status": "unsupported"}
+{"line": 5, "ibus": "50 04 68 3B 21 26", "status": "unsupported"}
+{"line": 6, "ibus": "50 04 68 3B 08 0F", "status": "sent", "event": "previous_track", "can": {"id": "0x6A2", "dlc": 1, "data": "00", "extended": false, "remote": false, "fd": false, "error": false}}
+{"line": 7, "ibus": "50 04 68 3B 18 1F", "status": "unsupported"}
+{"line": 8, "ibus": "50 04 68 3B 28 2F", "status": "unsupported"}
+{"line": 9, "ibus": "80 04 BF 11 00 2A", "status": "sent", "event": "power_off", "can": {"id": "0x6A1", "dlc": 1, "data": "00", "extended": false, "remote": false, "fd": false, "error": false}}
+{"line": 10, "ibus": "80 04 BF 11 01 2B", "status": "sent", "event": "accessory", "can": {"id": "0x6A1", "dlc": 1, "data": "02", "extended": false, "remote": false, "fd": false, "error": false}}
+{"line": 11, "ibus": "80 04 BF 11 03 29", "status": "sent", "event": "ignition_on", "can": {"id": "0x6A1", "dlc": 1, "data": "01", "extended": false, "remote": false, "fd": false, "error": false}}
+{"line": 12, "ibus": "F0 04 FF 48 34 77", "status": "sent", "event": "menu", "can": {"id": "0x6A3", "dlc": 1, "data": "01", "extended": false, "remote": false, "fd": false, "error": false}}
+{"line": 13, "ibus": "F0 04 FF 48 74 37", "status": "unsupported"}
+{"line": 14, "ibus": "F0 04 FF 48 B4 F7", "status": "unsupported"}
+{"line": 15, "ibus": "F0 04 3B 48 05 82", "status": "sent", "event": "confirm", "can": {"id": "0x6A3", "dlc": 1, "data": "02", "extended": false, "remote": false, "fd": false, "error": false}}
+{"line": 16, "ibus": "F0 04 3B 48 45 C2", "status": "unsupported"}
+{"line": 17, "ibus": "F0 04 3B 48 85 02", "status": "unsupported"}
+{"line": 18, "ibus": "F0 04 FF 48 34 76", "status": "invalid_checksum"}
+{"line": 19, "ibus": "50 04 68 32 11", "status": "invalid_length"}
+{"line": 20, "ibus": "50 04 68 33 11 1E", "status": "unsupported"}
+{"line": 21, "ibus": "50 04 C8 32 11 BF", "status": "unsupported"}

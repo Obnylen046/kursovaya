@@ -1,0 +1,290 @@
+{
+  "profile": "Донорский CAN → другой формат CAN",
+  "scenario": "Два виртуальных блока CAN",
+  "source": "can",
+  "duration_ms": 300,
+  "passed": true,
+  "inputs": 7,
+  "expected_frames": 6,
+  "received_frames": 6,
+  "status_errors": 0,
+  "missing": 0,
+  "extra": 0,
+  "decisions": [
+    {
+      "at_ms": 0,
+      "label": "Событие ACC",
+      "input": {
+        "id": "180",
+        "dlc": 2,
+        "data": "A1 00"
+      },
+      "status": "stored",
+      "expected_status": "stored",
+      "event": {
+        "signal": "power",
+        "value": "accessory"
+      },
+      "output": {
+        "id": "520",
+        "dlc": 2,
+        "data": "55 10"
+      }
+    },
+    {
+      "at_ms": 50,
+      "label": "Нажатие MENU",
+      "input": {
+        "id": "200",
+        "dlc": 1,
+        "data": "81"
+      },
+      "status": "sent",
+      "expected_status": "sent",
+      "event": {
+        "signal": "menu",
+        "value": "press"
+      },
+      "output": {
+        "id": "521",
+        "dlc": 1,
+        "data": "01"
+      }
+    },
+    {
+      "at_ms": 100,
+      "label": "Зажигание включено",
+      "input": {
+        "id": "180",
+        "dlc": 2,
+        "data": "A2 FF"
+      },
+      "status": "stored",
+      "expected_status": "stored",
+      "event": {
+        "signal": "power",
+        "value": "on"
+      },
+      "output": {
+        "id": "520",
+        "dlc": 2,
+        "data": "55 20"
+      }
+    },
+    {
+      "at_ms": 100,
+      "label": "Второе нажатие MENU",
+      "input": {
+        "id": "200",
+        "dlc": 1,
+        "data": "81"
+      },
+      "status": "sent",
+      "expected_status": "sent",
+      "event": {
+        "signal": "menu",
+        "value": "press"
+      },
+      "output": {
+        "id": "521",
+        "dlc": 1,
+        "data": "01"
+      }
+    },
+    {
+      "at_ms": 165,
+      "label": "Повтор состояния с другими служебными битами",
+      "input": {
+        "id": "180",
+        "dlc": 2,
+        "data": "B2 01"
+      },
+      "status": "stored",
+      "expected_status": "stored",
+      "event": {
+        "signal": "power",
+        "value": "on"
+      },
+      "output": {
+        "id": "520",
+        "dlc": 2,
+        "data": "55 20"
+      }
+    },
+    {
+      "at_ms": 190,
+      "label": "Посторонний ID",
+      "input": {
+        "id": "181",
+        "dlc": 1,
+        "data": "00"
+      },
+      "status": "unsupported",
+      "expected_status": "unsupported",
+      "event": null,
+      "output": null
+    },
+    {
+      "at_ms": 250,
+      "label": "Питание выключено",
+      "input": {
+        "id": "180",
+        "dlc": 2,
+        "data": "F0 FF"
+      },
+      "status": "stored",
+      "expected_status": "stored",
+      "event": {
+        "signal": "power",
+        "value": "off"
+      },
+      "output": {
+        "id": "520",
+        "dlc": 2,
+        "data": "55 00"
+      }
+    }
+  ],
+  "emissions": [
+    {
+      "at_ms": 0,
+      "id": "520",
+      "dlc": 2,
+      "data": "55 10",
+      "signal": "power",
+      "reason": "periodic"
+    },
+    {
+      "at_ms": 50,
+      "id": "521",
+      "dlc": 1,
+      "data": "01",
+      "signal": "menu",
+      "reason": "event"
+    },
+    {
+      "at_ms": 100,
+      "id": "521",
+      "dlc": 1,
+      "data": "01",
+      "signal": "menu",
+      "reason": "event"
+    },
+    {
+      "at_ms": 100,
+      "id": "520",
+      "dlc": 2,
+      "data": "55 20",
+      "signal": "power",
+      "reason": "periodic"
+    },
+    {
+      "at_ms": 200,
+      "id": "520",
+      "dlc": 2,
+      "data": "55 20",
+      "signal": "power",
+      "reason": "periodic"
+    },
+    {
+      "at_ms": 300,
+      "id": "520",
+      "dlc": 2,
+      "data": "55 00",
+      "signal": "power",
+      "reason": "periodic"
+    }
+  ],
+  "trace": [
+    {
+      "expected": {
+        "at_ms": 0,
+        "id": "520",
+        "dlc": 2,
+        "data": "55 10"
+      },
+      "observed": {
+        "at_ms": 0,
+        "id": "520",
+        "dlc": 2,
+        "data": "55 10"
+      },
+      "match": true
+    },
+    {
+      "expected": {
+        "at_ms": 50,
+        "id": "521",
+        "dlc": 1,
+        "data": "01"
+      },
+      "observed": {
+        "at_ms": 50,
+        "id": "521",
+        "dlc": 1,
+        "data": "01"
+      },
+      "match": true
+    },
+    {
+      "expected": {
+        "at_ms": 100,
+        "id": "521",
+        "dlc": 1,
+        "data": "01"
+      },
+      "observed": {
+        "at_ms": 100,
+        "id": "521",
+        "dlc": 1,
+        "data": "01"
+      },
+      "match": true
+    },
+    {
+      "expected": {
+        "at_ms": 100,
+        "id": "520",
+        "dlc": 2,
+        "data": "55 20"
+      },
+      "observed": {
+        "at_ms": 100,
+        "id": "520",
+        "dlc": 2,
+        "data": "55 20"
+      },
+      "match": true
+    },
+    {
+      "expected": {
+        "at_ms": 200,
+        "id": "520",
+        "dlc": 2,
+        "data": "55 20"
+      },
+      "observed": {
+        "at_ms": 200,
+        "id": "520",
+        "dlc": 2,
+        "data": "55 20"
+      },
+      "match": true
+    },
+    {
+      "expected": {
+        "at_ms": 300,
+        "id": "520",
+        "dlc": 2,
+        "data": "55 00"
+      },
+      "observed": {
+        "at_ms": 300,
+        "id": "520",
+        "dlc": 2,
+        "data": "55 00"
+      },
+      "match": true
+    }
+  ]
+}

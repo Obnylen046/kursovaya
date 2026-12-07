@@ -1,0 +1,484 @@
+{
+  "case": "display_fallback",
+  "recording": null,
+  "direct": {
+    "trace": [
+      {
+        "at_ms": 0,
+        "input": "Новое устройство готово",
+        "packet": null,
+        "origin": "display",
+        "decision": "Новая мультимедиа доступна",
+        "frame": null,
+        "receiver": {
+          "powered": false,
+          "volume": 10,
+          "menus": 0,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Штатный экран"
+      },
+      {
+        "at_ms": 0,
+        "input": "Режим ACC",
+        "packet": "80 04 BF 11 01 2B",
+        "origin": "setup",
+        "decision": "Состояние питания",
+        "frame": {
+          "id": "6A1",
+          "dlc": 1,
+          "data": "01"
+        },
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 0,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Штатный экран"
+      },
+      {
+        "at_ms": 15,
+        "input": "Пользователь выбирает новую мультимедиа",
+        "packet": null,
+        "origin": "display",
+        "decision": "Выбран экран новой мультимедиа",
+        "frame": null,
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 0,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Новая мультимедиа"
+      },
+      {
+        "at_ms": 25,
+        "input": "MENU · нажатие",
+        "packet": "F0 04 FF 48 34 77",
+        "origin": "synthetic",
+        "decision": "Команда отправлена",
+        "frame": {
+          "id": "6A3",
+          "dlc": 1,
+          "data": "01"
+        },
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 1,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Новая мультимедиа"
+      },
+      {
+        "at_ms": 35,
+        "input": "MENU · отпускание",
+        "packet": "F0 04 FF 48 B4 F7",
+        "origin": "synthetic",
+        "decision": "Завершение или удержание нажатия",
+        "frame": null,
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 1,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Новая мультимедиа"
+      },
+      {
+        "at_ms": 100,
+        "input": "Новое устройство перестало выдавать изображение",
+        "packet": null,
+        "origin": "display",
+        "decision": "Новая мультимедиа недоступна",
+        "frame": null,
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 1,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Пустой экран"
+      },
+      {
+        "at_ms": 130,
+        "input": "MENU · нажатие",
+        "packet": "F0 04 FF 48 34 77",
+        "origin": "display_probe",
+        "decision": "Кадр отправлен, получатель недоступен",
+        "frame": {
+          "id": "6A3",
+          "dlc": 1,
+          "data": "01"
+        },
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 1,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Пустой экран"
+      },
+      {
+        "at_ms": 145,
+        "input": "MENU · отпускание",
+        "packet": "F0 04 FF 48 B4 F7",
+        "origin": "synthetic",
+        "decision": "Завершение или удержание нажатия",
+        "frame": null,
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 1,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Пустой экран"
+      },
+      {
+        "at_ms": 180,
+        "input": "Устройство снова доступно",
+        "packet": null,
+        "origin": "display",
+        "decision": "Новая мультимедиа доступна",
+        "frame": null,
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 1,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Новая мультимедиа"
+      },
+      {
+        "at_ms": 190,
+        "input": "MENU · нажатие",
+        "packet": "F0 04 FF 48 34 77",
+        "origin": "synthetic",
+        "decision": "Команда отправлена",
+        "frame": {
+          "id": "6A3",
+          "dlc": 1,
+          "data": "01"
+        },
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 2,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Новая мультимедиа"
+      },
+      {
+        "at_ms": 200,
+        "input": "MENU · отпускание",
+        "packet": "F0 04 FF 48 B4 F7",
+        "origin": "synthetic",
+        "decision": "Завершение или удержание нажатия",
+        "frame": null,
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 2,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Новая мультимедиа"
+      },
+      {
+        "at_ms": 230,
+        "input": "Пользователь снова выбирает новую мультимедиа",
+        "packet": null,
+        "origin": "display",
+        "decision": "Выбран экран новой мультимедиа",
+        "frame": null,
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 2,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Новая мультимедиа"
+      },
+      {
+        "at_ms": 245,
+        "input": "MENU · нажатие",
+        "packet": "F0 04 FF 48 34 77",
+        "origin": "synthetic",
+        "decision": "Команда отправлена",
+        "frame": {
+          "id": "6A3",
+          "dlc": 1,
+          "data": "01"
+        },
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 3,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Новая мультимедиа"
+      }
+    ],
+    "receiver": {
+      "powered": true,
+      "volume": 10,
+      "menus": 3,
+      "confirmations": 0,
+      "ignored": 0
+    },
+    "display": {
+      "first_menu_view_after_loss": "Пустой экран",
+      "blank_ms": 80,
+      "factory_menus": 0
+    }
+  },
+  "stateful": {
+    "trace": [
+      {
+        "at_ms": 0,
+        "input": "Новое устройство готово",
+        "packet": null,
+        "origin": "display",
+        "decision": "Новая мультимедиа доступна",
+        "frame": null,
+        "receiver": {
+          "powered": false,
+          "volume": 10,
+          "menus": 0,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Штатный экран"
+      },
+      {
+        "at_ms": 0,
+        "input": "Режим ACC",
+        "packet": "80 04 BF 11 01 2B",
+        "origin": "setup",
+        "decision": "Состояние питания",
+        "frame": {
+          "id": "6A1",
+          "dlc": 1,
+          "data": "01"
+        },
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 0,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Штатный экран"
+      },
+      {
+        "at_ms": 15,
+        "input": "Пользователь выбирает новую мультимедиа",
+        "packet": null,
+        "origin": "display",
+        "decision": "Выбран экран новой мультимедиа",
+        "frame": null,
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 0,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Новая мультимедиа"
+      },
+      {
+        "at_ms": 25,
+        "input": "MENU · нажатие",
+        "packet": "F0 04 FF 48 34 77",
+        "origin": "synthetic",
+        "decision": "Команда отправлена",
+        "frame": {
+          "id": "6A3",
+          "dlc": 1,
+          "data": "01"
+        },
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 1,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Новая мультимедиа"
+      },
+      {
+        "at_ms": 35,
+        "input": "MENU · отпускание",
+        "packet": "F0 04 FF 48 B4 F7",
+        "origin": "synthetic",
+        "decision": "Завершение или удержание нажатия",
+        "frame": null,
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 1,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Новая мультимедиа"
+      },
+      {
+        "at_ms": 100,
+        "input": "Новое устройство перестало выдавать изображение",
+        "packet": null,
+        "origin": "display",
+        "decision": "Селектор вернул изображение штатной системы",
+        "frame": null,
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 1,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Штатный экран"
+      },
+      {
+        "at_ms": 130,
+        "input": "MENU · нажатие",
+        "packet": "F0 04 FF 48 34 77",
+        "origin": "display_probe",
+        "decision": "Штатная система открыла своё меню",
+        "frame": null,
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 1,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Штатное меню"
+      },
+      {
+        "at_ms": 145,
+        "input": "MENU · отпускание",
+        "packet": "F0 04 FF 48 B4 F7",
+        "origin": "synthetic",
+        "decision": "Сообщение осталось в штатной системе",
+        "frame": null,
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 1,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Штатное меню"
+      },
+      {
+        "at_ms": 180,
+        "input": "Устройство снова доступно",
+        "packet": null,
+        "origin": "display",
+        "decision": "Новая мультимедиа доступна",
+        "frame": null,
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 1,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Штатное меню"
+      },
+      {
+        "at_ms": 190,
+        "input": "MENU · нажатие",
+        "packet": "F0 04 FF 48 34 77",
+        "origin": "synthetic",
+        "decision": "Штатная система открыла своё меню",
+        "frame": null,
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 1,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Штатное меню"
+      },
+      {
+        "at_ms": 200,
+        "input": "MENU · отпускание",
+        "packet": "F0 04 FF 48 B4 F7",
+        "origin": "synthetic",
+        "decision": "Сообщение осталось в штатной системе",
+        "frame": null,
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 1,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Штатное меню"
+      },
+      {
+        "at_ms": 230,
+        "input": "Пользователь снова выбирает новую мультимедиа",
+        "packet": null,
+        "origin": "display",
+        "decision": "Выбран экран новой мультимедиа",
+        "frame": null,
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 1,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Новая мультимедиа"
+      },
+      {
+        "at_ms": 245,
+        "input": "MENU · нажатие",
+        "packet": "F0 04 FF 48 34 77",
+        "origin": "synthetic",
+        "decision": "Команда отправлена",
+        "frame": {
+          "id": "6A3",
+          "dlc": 1,
+          "data": "01"
+        },
+        "receiver": {
+          "powered": true,
+          "volume": 10,
+          "menus": 2,
+          "confirmations": 0,
+          "ignored": 0
+        },
+        "view": "Новая мультимедиа"
+      }
+    ],
+    "receiver": {
+      "powered": true,
+      "volume": 10,
+      "menus": 2,
+      "confirmations": 0,
+      "ignored": 0
+    },
+    "display": {
+      "first_menu_view_after_loss": "Штатное меню",
+      "blank_ms": 0,
+      "factory_menus": 2
+    }
+  }
+}

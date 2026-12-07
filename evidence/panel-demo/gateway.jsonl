@@ -1,0 +1,7 @@
+{"scenario": "menu", "ibus": "F0 04 FF 48 34 77", "status": "sent", "event": "menu", "can": {"id": "0x6A3", "dlc": 1, "data": "01", "extended": false, "remote": false, "fd": false, "error": false}}
+{"scenario": "menu", "ibus": "F0 04 FF 48 74 37", "status": "unsupported"}
+{"scenario": "menu", "ibus": "F0 04 FF 48 B4 F7", "status": "unsupported"}
+{"scenario": "bad_xor", "ibus": "F0 04 FF 48 34 76", "status": "invalid_checksum"}
+{"scenario": "confirm", "ibus": "F0 04 3B 48 05 82", "status": "sent", "event": "confirm", "can": {"id": "0x6A3", "dlc": 1, "data": "02", "extended": false, "remote": false, "fd": false, "error": false}}
+{"scenario": "confirm", "ibus": "F0 04 3B 48 45 C2", "status": "unsupported"}
+{"scenario": "confirm", "ibus": "F0 04 3B 48 85 02", "status": "unsupported"}

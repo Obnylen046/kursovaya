@@ -1,0 +1,50 @@
+{
+  "trials": [
+    {
+      "case": "I/K-Bus → CAN",
+      "change": "Подмена байта команды",
+      "expected": 5,
+      "received": 5,
+      "count_check": false,
+      "trace_check": true,
+      "report": "e46-payload.json"
+    },
+    {
+      "case": "I/K-Bus → CAN",
+      "change": "Удаление маршрута",
+      "expected": 5,
+      "received": 4,
+      "count_check": true,
+      "trace_check": true,
+      "report": "e46-drop.json"
+    },
+    {
+      "case": "CAN → CAN",
+      "change": "Период 120 мс вместо 100 мс",
+      "expected": 6,
+      "received": 5,
+      "count_check": true,
+      "trace_check": true,
+      "report": "can-period.json"
+    },
+    {
+      "case": "CAN → CAN",
+      "change": "Период 90 мс вместо 100 мс",
+      "expected": 6,
+      "received": 6,
+      "count_check": false,
+      "trace_check": true,
+      "report": "can-period-90.json"
+    },
+    {
+      "case": "LIN → CAN",
+      "change": "Подмена байта состояния",
+      "expected": 3,
+      "received": 3,
+      "count_check": false,
+      "trace_check": true,
+      "report": "lin-payload.json"
+    }
+  ],
+  "excluded_from_trace_comparison": "Конфликт двух входных правил обнаружен при загрузке профиля. Прогон не выполнялся."
+}
